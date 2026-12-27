@@ -434,6 +434,19 @@ body[data-page="tree"] .pageHead p{margin-top:4px}
 #wayOutput code{overflow-wrap:anywhere;white-space:pre-wrap;word-break:normal}
 #wayOutput [data-feedback]:empty{display:none}
 .bar .btn.primary[data-wayhome] span{white-space:nowrap}
+.btn.wayHelper{background:#173f38;color:#c1ffeb;border-color:#6cc7a8;font-weight:700;white-space:nowrap}
+.btn.wayHelper:hover{background:#23594b;color:#fff;border-color:#a6ffe0}
+.wayHelper span{font-size:.88rem;padding:2px 7px;background:#0e302a;color:#b2f7df;border:1px solid #498d79;border-radius:5px}
+.helperBox{margin-top:16px;padding:14px 16px 0;background:#14272a;border:1px solid #43766b;border-radius:10px}
+.helperBox .rxrow{margin:0 0 10px}
+.helperBox summary{color:var(--mint);font-size:.93rem;padding:10px 0}
+.helperBox [data-feedback]:empty{display:none}
+@media(max-width:800px){
+ .bar .actions:has(.wayHelper){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+ .bar .actions .wayHelper{grid-column:1/-1}
+ .helperBox .wayHelper{flex-grow:1}
+}
+@media(max-width:420px){.helperBox{padding:12px 10px 0}.helperBox .wayHelper{padding-inline:6px;gap:6px}.helperBox .wayHelper .ico{display:none}}
 @media(max-width:680px){
 .wayBox{margin:14px 0;padding-top:12px}.wayTop{gap:8px}
 .wayRanges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
@@ -599,7 +612,7 @@ function refreshSetup(){
 }
 function home(){
 const p=activePlan(code),deck=`<div class="deck" role="group" aria-label="Стратегия">${entries(modes).map(([k,u])=>sub(`<span class="strName">${u.title}</span><span class="strDesc">${u.sub}</span><span class="actcheck">${ic('check')}</span>`,k,mode===k,'mode','strategy str'+k)).join('')}</div>`,
-bar=`<div class="bar"><div class="levels" role="group" aria-label="Сложность"><span class="muted">Сложность</span>${levels.map((t,i)=>sub(`<span class="difficulty" aria-hidden="true"><i></i><i></i><i></i></span>${t}`,i+1,lv===i+1,'level','level l'+(i+1))).join('')}</div><div class="actions">${modal('Таблички','tablets','btn','filter')}${btn('Копировать RegEx <span>'+wayButton(code)+'</span>','copy',code,'btn primary','copy','data-wayhome data-rxscope="'+wayRange()+'"')}</div></div>`,
+bar=`<div class="bar"><div class="levels" role="group" aria-label="Сложность"><span class="muted">Сложность</span>${levels.map((t,i)=>sub(`<span class="difficulty" aria-hidden="true"><i></i><i></i><i></i></span>${t}`,i+1,lv===i+1,'level','level l'+(i+1))).join('')}</div><div class="actions">${modal('Таблички','tablets','btn','filter')}${btn('Копировать RegEx <span>'+wayButton(code)+'</span>','copy',code,'btn primary','copy','data-wayhome data-rxscope="'+wayRange()+'"')}${code==='R2'?helperButton():''}</div></div>`,
 equip=(idx,title,desc,txt,op,key)=>btn(`${sprite(idx)}<span class="eqcontent"><span class="eqtitle"><strong>${title}</strong><span class="muted">${desc}</span></span>${txt}</span>${ic('right')}`,op,key,'equip'),
 line=t=>`<span class="line">${t}</span>`,
 master=masters[p.master], setup=panel(
@@ -1020,9 +1033,11 @@ panel(`<div class="sources">${sources['Храм'].map(([n,u])=>external(n,u)).jo
 return stack(hero,trio,split(left,right,'duo'))
 }
 
-const tabNames={R:'Ritual',B:'Breach',D:'Delirium',A:'Abyss',E:'Expedition'},
+const helperKey='R2 + Helper',
+helperButton=()=>btn(helperKey+' <span>T15 · 6+</span>','copy',helperKey,'btn wayHelper','copy','aria-label="Скопировать RegEx R2 + Helper для T15 с 6 и более модами" title="Расширенный RegEx для трёх табличек. После отбора проверь карты в Helper."'),
+tabNames={R:'Ritual',B:'Breach',D:'Delirium',A:'Abyss',E:'Expedition'},
 ritualSearch={"sac":["of Sacrifice","Монстры дают на 18–30% больше Tribute.","\"monsters sacrificed\""],"cost":["of the Dogma","Reroll стоит на 20–30% меньше Tribute.","\"rerolling favours at\""],"uni":["Freedom of Faith","Уникальная Ritual Tablet. Удваивает число Reroll, но награды стоят на 10–15% дороже. Ищи ближе к 10%.","\"freedom of faith\""],"omen":["of Omens","Шанс на Omens выше на 35–70%. Цель для серии — от 50%.","\"be omens\""],"defer":["of Devotion","Defer стоит на 20–30% меньше Tribute.","\"deferring favours\""],"again":["of Prayers","Даёт 1–3 дополнительных Reroll. Эта строка находит и time, и times.","\"allow rerolling\""],"utext":["Freedom of Faith · по свойству","Запасной поиск по тексту свойства опознанного уникального предмета.","\"twice as many times\""]},
-allStrings={...reg,...Object.fromEntries(entries(ritualSearch).map(([k,x])=>['rit'+k,x[2]])),...Object.fromEntries(entries(tabs).map(([k,x])=>['tab'+k,x])),...Object.fromEntries(keys(modes).map(k=>[k+'16',reg[k+'1'].replace('15','16')]))};
+allStrings={...reg,[helperKey]:String.raw`"tier 15\)" "!unid|no dam|less mov|siphon|marked for|mum pla|penetr|weakness|extra chaos|hit chan|eat the|grasping|extra abyss" "revives available: 0"`,...Object.fromEntries(entries(ritualSearch).map(([k,x])=>['rit'+k,x[2]])),...Object.fromEntries(entries(tabs).map(([k,x])=>['tab'+k,x])),...Object.fromEntries(keys(modes).map(k=>[k+'16',reg[k+'1'].replace('15','16')]))};
 let rxView='',tabView='',tabOrigin='';
 const wayRanges={
  any:{label:'Любые',brief:'Любые',clause:'',hint:'Для заготовок. Проверяются только тир и опасные свойства.'},
@@ -1040,9 +1055,15 @@ function wayRangeInfo(r,scope){
  return '<p class="wayHint">'+e(f.hint)+(r==='R2'&&scope==='pair'?' С Jado начни с 4 модов.':'')+'</p>'+
  copyRow(r,a.tier+' · '+(scope==='any'?'любое число модов':f.label)+' · '+s.length+' зн.',s,scope)
 }
+function helperPanel(){
+ return `<section class="helperBox"><div class="rxrow"><strong>Расширенный отбор · 3 таблички</strong>${helperButton()}</div>
+ <div class="copyFeedback" role="status" data-feedback="${helperKey}"></div>
+ <p>Вставь строку в поиск Waystones. Нажми <b>Ctrl+C</b> на каждой подсвеченной карте. Убери курсор с сетки и нажми <b>Ё</b> для проверки сочетаний.</p>
+ ${detail('Показать строку R2 + Helper','<code tabindex="0" data-str="'+helperKey+'">'+e(allStrings[helperKey])+'</code>')}</section>`
+}
 function wayRangePanel(r){
  let scope=wayRange();
- return '<div class="wayBox"><div class="wayTop"><strong id="wayLegend">Моды камня</strong><div class="wayRanges" role="group" aria-labelledby="wayLegend">'+
+ return '<div class="wayBox"><div class="wayTop"><strong id="wayLegend">'+(r==='R2'?'Строгий R2':'Моды камня')+'</strong><div class="wayRanges" role="group" aria-labelledby="wayLegend">'+
  entries(wayRanges).map(([key,f])=>sub(f.label,key,key===scope,'wayrange','subtab wayRange')).join('')+
  '</div></div><div id="wayOutput">'+wayRangeInfo(r,scope)+'</div></div>'
 }
@@ -1156,12 +1177,12 @@ const previous=preserve?$('#wayText',pop):null,wasOpen=previous?.closest('detail
 let r=rxView=choose(plans,k,code),a=plans[r],l=r[0],j=Number(r[1]);
 showDialog('RegEx · поиск Waystone',
 `<div class="tabs">${entries(modes).map(([z,m])=>sub(m.title,z+j,l===z,'rxview')).join('')}</div><div class="tabs smTop">${levels.map((t,i)=>sub(l+(i+1)+' · '+t,l+(i+1),i+1===j,'rxview')).join('')}</div>`+
-wayRangePanel(r)+
+(r==='R2'?helperPanel():'')+wayRangePanel(r)+
 `<p><b>Английский клиент.</b> Вставь строку целиком в поиск вкладки Waystones. Число модов определяем по Revives Available на камне до бонусов мастера.</p><p>${e(a.rx)}</p>`+
 `<div class="strip">${call('<b>Перед запуском.</b> Не совмещай Monster Damage с двумя as Extra, скорость с дополнительными снарядами, Shocked Ground с уроном или ускорение с точностью и лишним модом у редких. Для старта максимум одна добавка as Extra.')}</div>`+
 (r==='R2'?detail('Если из всей пачки не подошло ничего','<p>Сначала выбери <b>Любые</b> и повтори поиск R2. Если всё ещё пусто, оставь в поиске только <b>tier 15</b>. Если даже знакомая T15 не подсветилась, проверь вкладку и английский язык клиента. Сотри прежний запрос целиком и вставь R2 заново.</p><p>Скопируй одну опознанную T15 в игре через Ctrl+C и вставь в проверку ниже. Если мешают свойства, отложи камень. <b>Chaos Orb</b> заменяет один случайный мод и может оставить опасный на месте. Для этой серии хаосы побереги.</p><p>На белую или ненужную синюю T15 без осквернения дай одну <b>Orb of Alchemy</b>. Она выдаст 4 случайных мода. Проверь R2 повторно. С Jado это удобный старт на двух табличках. Даже сняв третью табличку, на камне с 6 модами не вернёшь возрождение.</p>'):'')+
-detail('Что отсекают строки','<p>Во всех девяти исключены неопознанные камни, временная невозможность наносить урон, накопительное замедление, Mana Siphoning Ground, Marked for Death, снижение максимума сопротивлений, пробитие, Elemental Weakness, Extra Chaos, повышенный шанс критов, поедание душ, снижение восстановления жизни и ES, Grasping Vines.</p><p>1 и 2 также блокируют Shocked Ground, ускорение атак и каста, дополнительные снаряды и лишний Abyssal Modifier. Внутри маршрута отбор вложенный. Сначала отложи 1, из остатка выбери 2, затем 3.</p><p>Поиск не видит будущие аффиксы монстров, условия точки, Rite, табличек и Expedition Remnants. После любого изменения проверь повторно. Синтаксис протестирован вне игры, совпадение клиента не гарантировано.</p>')+
-detail('Проверить текст камня здесь',`<p>Скопируй Waystone в игре и вставь английский текст. Проверка учитывает выбранный тир, опасные свойства и число модов. Текст остаётся в этом окне.</p><label><textarea class="smTop" id="wayText" rows="5" maxlength="9000" spellcheck="false" placeholder="Waystone (Tier 15)…" aria-label="Текст Waystone"></textarea></label><div class="smTop" id="wayResult" aria-live="polite"></div>`)+
+detail(r==='R2'?'Что отсекают 9 обычных фильтров':'Что отсекают строки','<p>Во всех девяти исключены неопознанные камни, временная невозможность наносить урон, накопительное замедление, Mana Siphoning Ground, Marked for Death, снижение максимума сопротивлений, пробитие, Elemental Weakness, Extra Chaos, повышенный шанс критов, поедание душ, снижение восстановления жизни и ES, Grasping Vines.</p><p>1 и 2 также блокируют Shocked Ground, ускорение атак и каста, дополнительные снаряды и лишний Abyssal Modifier. Внутри маршрута отбор вложенный. Сначала отложи 1, из остатка выбери 2, затем 3.</p><p>Поиск не видит будущие аффиксы монстров, условия точки, Rite, табличек и Expedition Remnants. После любого изменения проверь повторно. Синтаксис протестирован вне игры, совпадение клиента не гарантировано.</p>')+
+detail(r==='R2'?'Проверить текст камня по строгому R2':'Проверить текст камня здесь',`<p>Скопируй Waystone в игре и вставь английский текст. Проверка учитывает выбранный тир, опасные свойства и число модов. Текст остаётся в этом окне.</p><label><textarea class="smTop" id="wayText" rows="5" maxlength="9000" spellcheck="false" placeholder="Waystone (Tier 15)…" aria-label="Текст Waystone"></textarea></label><div class="smTop" id="wayResult" aria-live="polite"></div>`)+
 action(r!==code?go('Выбрать '+r,'farm/'+r,'btn primary','farm'):modal('Пробная T16','risk','btn','target'),btn('Таблички','chosentabs',r,'btn','filter')))
 if(previous){
  const input=$('#wayText',pop);input.value=previous.value;
@@ -1207,6 +1228,7 @@ const findIndex=[];
 function initSearch(){
 let add=(key,title,small,op='go',hay='')=>findIndex.push({key,title,small,op,s:low(title+' '+small+' '+hay)});
 add('regex','RegEx · камни карт','Проверить Waystone или выбрать строку','modal','regex регекс регулярки поиск опасные моды англ');
+add('farm/R2',helperKey,'Расширенный RegEx · T15 · 6+ модов · 3 таблички','go','хелпер регекс ritual waystones');
 add('tablets','Таблички','Слоты, моды и поиск по запасам','modal','таблетки намазки');
 add('goal','Headhunter','Бюджет и сопротивления без пояса','modal','цена пояс хх hh');
 add('risk','Проба T16','Как повышать сложность и защитить опыт','modal','омен смерти');
