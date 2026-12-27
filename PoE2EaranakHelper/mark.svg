@@ -1,0 +1,11 @@
+<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="gold" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#fff4c3"/><stop offset=".32" stop-color="#c5944b"/><stop offset=".55" stop-color="#f8d892"/><stop offset="1" stop-color="#794524"/></linearGradient>
+  <radialGradient id="gem" cx=".4" cy=".28" r=".8"><stop stop-color="#ddffe9"/><stop offset=".3" stop-color="#62dacc"/><stop offset=".72" stop-color="#19665f"/><stop offset="1" stop-color="#052b28"/></radialGradient>
+  <g id="spear" stroke="url(#gold)" stroke-width="1"><path d="m48 2 7 32 16-9-9 16 32 7-34 5-12-5-5-12z" fill="#20180f"/><path d="m48 2 1 36-6-2zM70 26 53 48l-3-8zm-12 20 36 2H55z" stroke="none" fill="url(#gold)"/></g>
+ </defs>
+ <g stroke="url(#gold)" fill="none"><circle cx="48" cy="48" r="32" stroke-width="2"/><circle cx="48" cy="48" r="36" stroke-width="1" stroke-dasharray="1 4.65"/><path d="m48 7 41 41-41 41L7 48z" opacity=".55"/></g>
+ <use href="#spear"/><use href="#spear" transform="rotate(90 48 48)"/><use href="#spear" transform="rotate(180 48 48)"/><use href="#spear" transform="rotate(270 48 48)"/>
+ <path d="m48 27 15 21-15 21-15-21z" stroke="url(#gold)" stroke-width="2" fill="#171511"/>
+ <path d="m48 32 11 16-11 16-11-16z" stroke="#cfb97d" stroke-width="1.4" fill="url(#gem)"/><path d="m48 33-3 13 3 17-10-15z" fill="#d0fff5" opacity=".28"/>
+</svg>
