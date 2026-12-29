@@ -3,14 +3,14 @@
 (() => {
   const frames = [
   {
-    "key": "battle",
-    "title": "Расстановка войск",
-    "copy": "Стрелки показывают, как перестроить отряды и прикрыть стрелков. Сначала стоит ударить по правому флангу, затем сместиться к центру.",
+    "key": "jewels",
+    "title": "Оценка джевелов",
+    "copy": "После Ctrl+C на каждом джевеле нажимаю Ё. В этом тестовом примере O33 звезда отмечает удачное сочетание свойств, а белая рамка — джевел, для которого открыт совет.",
     "focus": [
-      1780,
-      18,
-      766,
-      589
+      1134,
+      584,
+      808,
+      361
     ]
   },
   {
@@ -26,19 +26,19 @@
   },
   {
     "key": "keep",
-    "title": "Замок и наём войск",
-    "copy": "В окне найма Helper предлагает объединить две группы чемпионов. Так в армии появится место для 37 серафимов Алтеи.",
+    "title": "Распределение войск в замке",
+    "copy": "Сначала объединяю два отряда по 581 чемпиону. Затем по стрелкам забираю у командиров рыцарей, пиромантов и спригганов в свою армию.",
     "focus": [
-      965,
-      508,
-      609,
-      427
+      946,
+      506,
+      648,
+      479
     ]
   },
   {
     "key": "commanders",
     "title": "Три командира",
-    "copy": "Нажимаю Ё ещё раз и вижу, как распределить войска между командирами. По этому плану у всех троих будут почти равные силы.",
+    "copy": "Нажимаю Ё ещё раз, чтобы распределить отряды между тремя командирами. У каждого получается примерно по 41 тысяче силы. Цвет стрелки показывает, кому передать отряд.",
     "focus": [
       970,
       519,
@@ -58,14 +58,14 @@
     ]
   },
   {
-    "key": "runes",
-    "title": "Награда рунического столба",
-    "copy": "В списке из 11 наград Helper выделяет Remnants of Kalguur и предупреждает о последствиях выбора. Монстры будут наносить больше урона молнией.",
+    "key": "battle",
+    "title": "Расстановка войск",
+    "copy": "Стрелки показывают, как перестроить отряды и прикрыть стрелков. Сначала стоит ударить по правому флангу, затем сместиться к центру.",
     "focus": [
-      809,
-      200,
-      1113,
-      389
+      1780,
+      18,
+      766,
+      589
     ]
   },
   {
@@ -77,6 +77,17 @@
       14,
       705,
       400
+    ]
+  },
+  {
+    "key": "runes",
+    "title": "Награда рунического столба",
+    "copy": "В списке из 11 наград Helper выделяет Remnants of Kalguur и предупреждает о последствиях выбора. Монстры будут наносить больше урона молнией.",
+    "focus": [
+      809,
+      200,
+      1113,
+      389
     ]
   },
   {
@@ -92,13 +103,13 @@
   },
   {
     "key": "stash",
-    "title": "Валютная вкладка",
-    "copy": "Helper оценивает всю вкладку в 57 div. Из них 49 div лежат в одной ячейке. На остальных стопках видна их стоимость.",
+    "title": "Оценка сундука",
+    "copy": "На одной вкладке 103 стопки. Helper нашёл цены для 50 из них и насчитал 6,4 div. Справа видно, какие предметы стоят дороже всего.",
     "focus": [
-      1138,
-      132,
-      472,
-      515
+      1127,
+      124,
+      615,
+      720
     ]
   },
   {
@@ -189,6 +200,8 @@
     $('toast').textContent='';
     $('notice').textContent='';
     $('label').textContent=f.title;
+    $('tips-open').hidden=f.key!=='jewels';
+    if($('tips').open)$('tips').close();
     $('copy').textContent=f.copy;
     document.title=f.title+' · Earanak PoE2 Helper';
     viewer.querySelector('[data-number]').textContent=String(n+1).padStart(2,'0');
@@ -223,6 +236,7 @@
       if(n!==index || !viewer.open)present(n);
       return;
     }
+    if($('tips').open)$('tips').close();
     if(viewer.open) {
       ++serial;
       clearTimeout(loading); clearTimeout(timer);
@@ -261,6 +275,15 @@
   viewer.addEventListener('cancel',event=>{event.preventDefault();closeViewer()});
   viewer.querySelector('[data-close]').onclick=closeViewer;
   $('manual').querySelector('[data-close]').onclick=()=>$('manual').close();
+  const tips=$('tips');
+  $('tips-open').onclick=()=>{
+    if(frames[index]?.key!=='jewels')return;
+    tips.showModal();
+    tips.querySelector('.tip-body').scrollTop=0;
+    $('tips-close').focus({preventScroll:true});
+  };
+  $('tips-close').onclick=()=>tips.close();
+  tips.addEventListener('click',e=>{if(e.target===tips)tips.close()});
   $('vback').onclick=()=>goTo(index-1);
   $('vforward').onclick=()=>goTo(index+1);
   $('fit').onclick=()=>frameView('fit');
@@ -283,7 +306,7 @@
     }
   };
   window.addEventListener('keydown',event=>{
-    if(!viewer.open || $('manual').open || event.metaKey || event.altKey || event.ctrlKey)return;
+    if(!viewer.open || $('tips').open || $('manual').open || event.metaKey || event.altKey || event.ctrlKey)return;
     switch(event.key) {
       case 'ArrowLeft': goTo(index-1); break;
       case 'ArrowRight': goTo(index+1); break;

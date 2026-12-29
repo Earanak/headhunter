@@ -63,7 +63,7 @@ h1 span{color:#f4d095}
  content:"";position:absolute;inset:0;background:var(--border);clip-path:var(--mask);z-index:-2;
 }
 .tile:after{--cut:8.5px;inset:1px;z-index:-1;background:linear-gradient(#181410,#0d0f0f)}
-.tile:nth-child(6){grid-column:span 2}
+
 .preview{
  position:relative;display:block;overflow:hidden;margin:3px 3px 0;
  clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%,0 6px);
@@ -71,7 +71,7 @@ h1 span{color:#f4d095}
 }
 .preview img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;transition:transform .36s ease}
 .preview:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 14px #0008,inset 0 0 0 1px #1c1007a6;border-bottom:1px solid #b28b52c9}
-.tile:nth-child(6) .preview{aspect-ratio:auto;flex:1}
+
 .plate{
  display:flex;align-items:center;gap:clamp(9px,1.05vw,20px);min-height:var(--bar);
  margin:0 3px;padding:0 .65em;color:var(--paper);position:relative;
@@ -100,18 +100,45 @@ footer .rule{opacity:.7}
  header{min-height:11.5svh;padding:8px 0}
  footer{min-height:6.1svh}
 }
-.brief{display:none}
 @media(max-width:1190px){
  :root{--edge:2.3vw}
  .plate .icon{display:none}
  .plate{padding:0 .5em;gap:.55em}
  .summary span{font-size:14px}
 }
-@media(min-width:960px) and (max-width:1040px), (min-width:960px) and (max-height:654px){
+
+/* At desktop size, make the formation the focal point. */
+@media(min-width:960px){
+ .gallery{grid-template-columns:repeat(20,minmax(0,1fr));gap:calc(var(--gap)*.88) var(--gap)}
+ header{min-height:10.85svh;padding:6px 0}
+ footer{min-height:5.65svh}
+ .tile:nth-child(n+8) .preview{aspect-ratio:1.99}
+ .tile .plate{gap:.66em}
+ #tile-keep .plate{gap:.45em;padding:0 .48em;font-size:clamp(17px,min(1.28vw,2.4svh),28px)}
+ #tile-keep .plate .icon{display:none}
+ .tile{grid-column:span 5}
+ #tile-battle{grid-column:span 10}
+ #tile-battle .preview{aspect-ratio:auto;flex:1}
+ #tile-expedition .preview,#tile-ritual .preview{aspect-ratio:1.475}
+ .tile:nth-child(n+8){grid-column:span 4}
+ .tile:nth-child(n+8) .plate{gap:.55em;padding:0 .48em;font-size:calc(var(--serif) * .94)}
+ #tile-runes .plate .icon{display:none}
+}
+#tile-battle{--border:linear-gradient(135deg,#fde6a4,#a4723d 34%,#e4be79 68%,#b18649)}
+#tile-battle .plate{color:var(--glint)}
+#tile-jewels .preview img{object-position:30% center}
+#tile-keep .preview img{object-position:center 20%}
+#tile-runes .preview img{object-position:center center}
+@media(min-width:960px) and (max-width:1190px), (min-width:960px) and (max-height:740px){
+ #tile-keep .plate{font-size:17px}
+ .tile:nth-child(n+8) .plate{padding:0 .25em;gap:.36em}
+ .tile:nth-child(n+8) .plate .icon{display:none}
+}
+@media(min-width:960px) and (max-width:1050px), (min-width:960px) and (max-height:655px){
  .plate .icon,.number{display:none}
  .plate{justify-content:center;min-height:34px;text-align:center}
 }
-@media(min-width:740px) and (max-width:820px){
+@media(min-width:740px) and (max-width:839px){
  .number{display:none}
  .plate{justify-content:center}
  .summary{max-width:290px;text-align:right;text-wrap:balance}
@@ -122,17 +149,11 @@ footer .rule{opacity:.7}
 @media(max-width:959px){
  :root{--edge:2.3vw;--gap:13px;--serif:clamp(18px,2vw,21px)}
  .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
- .tile:nth-child(6){grid-column:auto}
- .tile:nth-child(6) .preview{aspect-ratio:1.93;flex:0 0 auto}
- .tile:nth-child(6) .preview img{object-position:96% center}
- .tile:nth-child(11){grid-column:span 2}
- .tile:nth-child(11) .preview{aspect-ratio:auto;flex:1}
- .tile:nth-child(11) .preview img{object-position:50% 70%}
- .brief{display:inline}
- .extended{display:none}
+ #tile-battle .preview img{object-position:23% center}
  .summary span{font-size:14px}
  header .rule{display:none}
  .plate{padding:0 .5em}
+ #tile-keep .plate{padding:0 .25em;gap:.4em}
 }
 @media(max-width:739px){
  :root{--edge:3vw;--serif:clamp(16px,2.68vw,21px);--gap:clamp(10px,2vw,16px)}
@@ -145,7 +166,11 @@ footer .rule{opacity:.7}
  .summary p{display:none}
  .summary span{font-size:clamp(14px,2.8vw,18px);text-wrap:balance}
  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tile:nth-child(11) .preview{aspect-ratio:3.98;flex:0 0 auto}
+ #tile-jewels,#tile-battle{grid-column:1/-1}
+ #tile-jewels .preview{aspect-ratio:4.12}
+ #tile-jewels .preview img{width:45%;object-fit:cover}
+ #tile-jewels .preview:before{content:"";position:absolute;inset:0 0 0 45%;background:url("images/jewel-tips.png") 98.2% 67.25% / 206.3% auto no-repeat;border-left:2px solid #b48d58}
+ #tile-battle .preview{aspect-ratio:2.99}
  .plate{min-height:42px;gap:.55em}
  .plate .icon{display:none}
  .number:after{width:4px;height:4px}
@@ -155,13 +180,10 @@ footer .rule{opacity:.7}
  :root{--edge:3vw;--gap:clamp(8px,2vw,10px);--serif:clamp(16px,4.1vw,20px)}
  .tile{--cut:7px}
  .preview{margin:2px 2px 0;aspect-ratio:2.13}
- .tile:nth-child(6) .preview{aspect-ratio:2.13}
- .tile:nth-child(11) .preview{aspect-ratio:4.38}
- .seal{width:clamp(40px,10vw,56px)}
- header{padding:.43rem 0;min-height:0;gap:4px}
- .tile:nth-child(2) .preview img{object-position:90% 40%}
- .tile:nth-child(5) .preview img{object-position:75% 50%}
- .tile:nth-child(8) .preview img{object-position:0 39%}
+ #tile-world .preview img{object-position:90% 30%}
+ #tile-keep .plate{font-size:clamp(15px,4vw,20px)}
+ #tile-expedition .preview img{object-position:75% 50%}
+ #tile-inventory .preview img{object-position:0 39%}
  .number{display:none}
  .plate{justify-content:center;text-align:center;min-height:2.1em;font-family:"Segoe UI",system-ui,sans-serif;font-weight:600;padding:4px .15em 6px;letter-spacing:-.02em}
  .name{text-wrap:balance}
@@ -264,4 +286,46 @@ dialog::backdrop{background:#020304e6}
  .tools,.nav{gap:0}
  .dock{flex-wrap:nowrap;padding:3px 6px}
  .counter{width:3.4em}
+}
+
+/* Real examples supplied with the jewel screen, in their original resolution. */
+#tips-open[hidden]{display:none}
+#tips-open{white-space:nowrap;flex-shrink:0;font-weight:600;border:1px solid #78998c;background:linear-gradient(#213b34,#112823);color:#bff9e0;padding:0 .8em}
+#tips-open b{font-weight:inherit}
+#tips-open:hover{border-color:#cfc080}
+#tips-open .icon{height:1em;width:1em}
+#tips[open]{
+ --space:1.2rem;--control:44px;
+ width:min(1616px,96vw);height:min(94vh,1750px);height:min(94dvh,1750px);
+ border:1px solid #a18052;display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);box-shadow:0 14px 100px #000;
+}
+#tips::backdrop{background:#030505e8}
+#tips .bar{grid-area:1/1;gap:.7em}
+.tip-body{grid-area:2/1;overflow-y:auto;overscroll-behavior:contain;min-width:0;scrollbar-color:var(--rule) var(--ink);padding:0 var(--space) var(--space)}
+.tip-body:focus-visible{outline-offset:-4px}
+.tip-body p{color:var(--hint);margin:.7em auto 1em;font-size:clamp(16px,1.22vw,22px);text-align:center;text-wrap:balance}
+.tip-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--space);align-items:start}
+.tip-col{display:grid;gap:var(--space);align-content:start;min-width:0}
+.tip{position:relative;overflow:hidden;width:100%;clip-path:polygon(1.55% 0,98.45% 0,100% var(--tip-cut,11px),100% calc(100% - var(--tip-cut,11px)),98.45% 100%,1.55% 100%,0 calc(100% - var(--tip-cut,11px)),0 var(--tip-cut,11px))}
+#tips[open] .tip:before{content:"";position:absolute;inset:var(--sy) auto auto var(--sx);background:url("images/jewel-tips.png") left top/100% auto no-repeat;width:var(--scale);aspect-ratio:1660/1720}
+@media(max-width:1100px){
+ #tips[open]{width:min(840px,98vw);--space:12px;height:96dvh}
+ .tip-grid{grid-template-columns:minmax(0,1fr);gap:var(--space)}
+ .tip-col{display:contents}
+ .tip{order:var(--ord);--tip-cut:clamp(4px,1.36vw,11px)}
+}
+@media(max-width:720px){
+ #tips-open{font-size:15px;padding:0 .45rem}
+ #tips-open .icon{display:none}
+ #tips[open]{--space:8px;width:100vw;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border:none}
+ .tip-body p{font-size:15px}
+ #tips .bar h2{font-size:19px}
+ #tips .bar{gap:4px}
+ #sheet{font-size:15px}
+ #viewer .bar:has(#tips-open:not([hidden])) #direct span{display:none}
+}
+@media(max-width:384px){
+ #viewer .bar:has(#tips-open:not([hidden])){padding:4px;gap:2px;flex-wrap:wrap}
+ #viewer .bar:has(#tips-open:not([hidden])) h2{max-width:calc(100% - 235px);font-size:16px}
+ #tips-open{font-size:14px;padding:0 4px}
 }
