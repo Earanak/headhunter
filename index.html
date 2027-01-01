@@ -619,6 +619,105 @@ body[data-page="temple"] main{padding-top:12px}
   .hhFields label>span{gap:7px}.hhBudget label>span:before{width:8px;height:8px}
 }
 @media(max-width:380px){.banner .goal{width:32%;padding:6px 3px}.hhHero .hhTitle{font-size:.8rem}.hhBudget label>span:before{display:none}}
+/* Estimate, actual offers and the combined target. */
+.hhBudget{grid-template-columns:1fr auto 1fr 1.38fr;gap:12px}
+.hhBudget label>span{white-space:nowrap}
+.hhBudget label:nth-of-type(2)>span:before{border-color:#ffdda3;background:linear-gradient(135deg,#fff1c8,#c68234);box-shadow:0 0 11px #c79b4b55}
+.hhBudget label:last-child{padding-left:15px;border-left:1px solid var(--edge)}
+.hhBudget label:last-child>span{white-space:normal;max-width:9em;line-height:1.18}
+.hhBudget label:last-child>span:before{display:none}
+.hhBudget input{padding-inline:9px}
+.hhModes{border-top:1px solid var(--border);padding-top:var(--g)}
+#hhTrade{font-size:.96rem;font-weight:600;line-height:1.45}
+.hhSpec{display:flex;align-items:center;flex-wrap:wrap;gap:3px 11px;font-size:.95rem;font-weight:600;color:var(--pale);margin:13px 0}
+.hhSpec i{width:4px;height:4px;transform:rotate(45deg);background:var(--brass)}
+.hhResult{display:grid;grid-template-columns:1.24fr .85fr 1.15fr;align-items:stretch;border-radius:12px;overflow:hidden;border:1px solid #584d64;background:linear-gradient(100deg,#292635,#211e2d)}
+.hhResult>div{padding:15px 14px;display:flex;flex-direction:column;gap:5px;justify-content:center}
+.hhResult>div+div{border-left:1px solid #584d64}
+.hhResult b{display:block;font-weight:650;color:#fff;font-size:1.22rem;line-height:1.22;overflow-wrap:normal}
+.hhResult span,.hhResult small{color:var(--soft);font-size:.92rem;line-height:1.27}
+.hhResult .hhMissing{background:linear-gradient(130deg,#203837,#192f32);border-color:#4d776c}
+.hhResult .hhMissing b{color:#adffdf;font-size:1.28rem}
+.hhResult .hhMissing small{color:#d9fff6;font-size:1rem}
+#hhLimit{grid-column:1/-1;padding:9px 14px;color:#f1e9f8;border-top:1px solid #584d64;font-size:.95rem}
+#hhCustom,#hhEx{margin:0 0 var(--g)}
+#hhEx input{max-width:13rem}
+.hhWallet #hhSource{font-size:.95rem;color:#e3dcef}
+.hhWallet #hhError{padding:9px 0;margin:0}
+.hhWallet #hhConfirm{margin:0 0 9px}
+.hhWallet .hhStamp{margin-top:0}
+.hhCredit{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin-top:9px}
+.hhCredit>a{font-size:.89rem}
+.hhWallet .hhOffers:has(.hhOffer:only-child){grid-template-columns:1fr}
+.hhWallet .hhExtras table{margin-top:.7em;width:100%}
+.hhWallet .hhExtras table+p{margin-top:.7em}
+.hhWallet .hhExtras summary{font-size:1rem}
+.hhWallet .hhExtras p{font-size:.96rem}
+.hhWallet .hhOffer small{font-size:1rem}
+@media(max-width:940px){
+  .hhBudget{grid-template-columns:1fr auto 1fr}
+  .hhBudget label:last-child{grid-column:1/-1;border:0;padding:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between}
+  .hhBudget label:last-child>span{max-width:none}
+  .hhBudget label:last-child input{max-width:7.2rem;min-width:5rem}
+}
+@media(max-width:825px){
+  .hhResult{grid-template-columns:1.15fr 1fr}
+  .hhResult .hhMissing{grid-column:1/-1;border-left:0;border-top:1px solid #4d776c;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 12px;justify-content:space-between}
+  .hhResult>div{padding:11px 14px}
+}
+@media(max-width:650px){
+  .hhWallet #hhEx label{flex-direction:column;align-items:stretch;gap:6px}
+  .hhWallet #hhEx input{max-width:none}
+  .hhSpec{display:grid;grid-template-columns:1fr 1fr;gap:5px 9px;font-size:.91rem}
+  .hhSpec i{display:none}
+  .hhSpec span:before{content:'◆';font-size:.63em;margin-right:.6em;vertical-align:.14em;color:var(--gold)}
+  .hhWallet .hhRate{gap:9px}
+  .hhRate b{font-size:.96rem}
+  .hhModes .hhButtons{display:grid;grid-template-columns:.8fr 1.15fr 1fr;width:100%;flex:1 0 100%}
+  .hhModes .subtab{padding-inline:4px;white-space:normal}
+  #hhTrade{font-size:.97rem}
+  .hhHero{grid-template-columns:44% 54%}
+  .hhHero .hhTitle{font-size:.9rem}
+  #hhPercent{font-size:clamp(25px,7.6vw,2.4rem)}
+}
+@media(max-width:510px){
+  .hhResult>div{padding:10px}
+  .hhResult{grid-template-columns:1fr 1fr}
+  .hhResult b{font-size:1.1rem}
+  .hhResult small{font-size:.89rem}
+  .hhResult .hhMissing{flex-direction:column}
+  .hhResult .hhMissing b{font-size:1.18rem}
+  #hhLimit{font-size:.93rem;padding:10px}
+  .hhBudget{gap:8px}
+  .hhWallet .hhCredit{margin-top:7px}
+  .hhCredit>a{font-size:.92rem}
+  .hhRate .hhButtons{display:grid;grid-template-columns:1fr 1fr}
+  .hhWallet .hhRate .btn{font-size:.92rem;padding-inline:6px}
+}
+@media(max-width:368px){
+  .hhResult{grid-template-columns:1fr}
+  .hhResult>div+div{border-left:0;border-top:1px solid #584d64}
+  .hhSpec{grid-template-columns:1fr}
+  .hhModes .subtab{overflow-wrap:anywhere}
+  .hhRate .hhButtons{grid-template-columns:1fr}
+}
+:root[data-size="2"] .hhBudget{grid-template-columns:1fr auto 1fr}
+:root[data-size="2"] .hhBudget label:last-child{grid-column:1/-1;border-left:0;padding:0;flex-direction:row;align-items:center;justify-content:space-between}
+:root[data-size="2"] .hhBudget label:last-child>span{max-width:none}
+:root[data-size="2"] .hhBudget label:last-child input{max-width:7rem}
+.hhSpec span{overflow-wrap:anywhere}
+.hhResult b,.hhTotal strong,#hhTotalD{overflow-wrap:anywhere}
+@media(max-width:510px){
+  .hhWallet .hhRate .btn{font-size:clamp(15px,4vw,18px)}
+  .hhResult .hhMissing{align-items:flex-start}
+  .hhWallet .hhExtras td,.hhWallet .hhExtras th{padding-inline:5px}
+}
+
+@media(max-width:389px){
+  :root[data-size="2"] .hhBudget label:last-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(5rem,40%)}
+  :root[data-size="2"] .hhBudget label:last-child input{width:100%}
+}
+
 </style>
 </head>
 <body>
@@ -2071,243 +2170,435 @@ info('Когда 0,24 chaos на камень реалистично','Если 
 `<p class="smTop">Смотри <b>uses remaining</b>. 10 chaos за десять применений — по 1 за карту. 3 chaos за два — по 1,5. Если остался один заряд, вся цена уйдёт за один запуск.</p><p class="note">${cite(px,4)} · ${cite(px,5)}</p>`+action(modal('Выбрать таблички','tablets','btn','filter'),go('Цены добычи','loot/prices','btn','loot')))
 }
 function createWallet(){
-  // All amounts use thousandths of an orb. Compare in millionths of a Chaos Orb.
-  const offers={reserve:[4000,300],minimum:[3700,275]};
-  const source='https://api.poe.watch/exchange/ratios?league=Conquerors%20of%20Wraeclast&game=poe2';
-  const home='https://poe.watch/poe2/exchange';
-  const fallback={rate:13424,time:1798632000000,checked:0};
-  const key=saveKey+'.wallet',rateKey=key+'.quote',minute=60000;
-  const fields=['chaos','divine','targetC','targetD','rate'];
+  const league='Conquerors of Wraeclast',minute=60000,hour=60*minute,day=24*hour;
+  const legacy=saveKey+'.wallet',key=legacy+'.v2',feedKey=key+'.index',fxKey=key+'.fx';
+  const feed='https://poe2economy.com/data/v1/conquerors-of-wraeclast/';
+  const watchUrl='https://api.poe.watch/exchange/ratios?league=Conquerors%20of%20Wraeclast&game=poe2';
+  const wayUrl='https://www.poe2way.com/market/uniques?league=Conquerors+of+Wraeclast&q=Headhunter&variant=standard';
   const fmt=(n,digits=3)=>n.toLocaleString('ru-RU',{maximumFractionDigits:digits,useGrouping:'always'});
-  const stamp=t=>new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(t);
+  const stamp=(t,dateOnly=false)=>new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',...dateOnly?{}:{hour:'2-digit',minute:'2-digit',hour12:false}}).format(t);
+  const up=(n,digits=2)=>Math.ceil(n*10**digits-1e-7)/10**digits;
+  const down=(n,digits=2)=>Math.floor(n*10**digits+1e-7)/10**digits;
+  const fields=['chaos','divine','reserve','targetC','targetD','targetX','rate','exRate'];
+  // POE2WAY, standard (identified, uncorrupted), 2027-01-01. Pairs, never a joint price.
+  const sample={at:Date.UTC(2027,0,1,17,46),median:93755.61,dex:91755.48,life:88813.04};
+  const groupEx=Math.max(sample.dex,sample.life);
+  // Regression: no dated Chaos or Divine preset may drive the meter. Expired data cannot signal readiness.
   const session={};
-  let storageOK=persist, loading=false, failed=false, beforeOpen='';
-  function loadData(k){
+  let storageOK=persist,loading=false,beforeOpen='',failedFX=false,failedIndex=false;
+  function load(k){
     if(!storageOK)return session[k]||{};
-    try{const data=JSON.parse(localStorage.getItem(k));return session[k]=data||{}}catch{return session[k]||{}}
+    try{
+      const data=JSON.parse(localStorage.getItem(k));
+      return session[k]=data&&typeof data==='object'&&!Array.isArray(data)?data:{}
+    }catch{return session[k]||{}}
   }
-  function writeData(k,data){
-    session[k]=data;
-    try{localStorage.setItem(k,JSON.stringify(data))}catch{storageOK=false}
+  function write(k,obj){
+    session[k]={...obj};
+    if(storageOK)try{localStorage.setItem(k,JSON.stringify(obj))}catch{storageOK=false}
   }
-  function readNumber(raw,field){
-    const str=String(raw).trim();
-    if(!str&&(field==='chaos'||field==='divine'))return 0;
-    if(!/^(?:\d{1,6}|\d{1,3}[ \u00a0\u202f]\d{3})(?:[.,]\d{0,3})?$/.test(str))return null;
-    const n=Math.round(Number(str.replace(/\s/g,'').replace(',','.'))*1000);
-    if(field==='rate'&&n>1000000)return null;
-    return (n>0||field==='chaos'||field==='divine')?n:null
+  function number(raw){
+    const s=String(raw).trim();
+    if(!s)return null;
+    if(!/^(?:\d{1,6}|\d{1,3}[ \u00a0\u202f]\d{3})(?:[.,]\d{1,3})?$/.test(s))return NaN;
+    return Number(s.replace(/\s/g,'').replace(',','.'))
   }
-  function readPrefs(){
-    const data=loadData(key),o={chaos:'',divine:'',targetC:'4000',targetD:'300',rate:''};
-    for(const k of fields)if(typeof data[k]==='string'&&readNumber(data[k],k)!==null)o[k]=data[k];
-    o.mode=['reserve','minimum','custom'].includes(data.mode)?data.mode:'reserve';
+  const modes=['market','custom','ex'];
+  const prices=['targetC','targetD','targetX'];
+  function prefs(){
+    const cur=load(key),v2=cur.version===2,x=v2?cur:load(legacy);
+    const o={version:2,chaos:'',divine:'',reserve:'12',targetC:'',targetD:'',targetX:'',rate:'',exRate:'',manual:false,mode:'market',customAt:0,exAt:0,rateAt:0};
+    // Old default targets and unversioned exchange rates must never become live quotes.
+    for(const k of v2?fields:['chaos','divine']){
+      if(typeof x[k]==='string'&&x[k].length<=18&&!Number.isNaN(number(x[k])))o[k]=x[k]
+    }
+    if(v2){
+      if(modes.includes(x.mode))o.mode=x.mode;
+      o.manual=x.manual===true;
+      for(const k of ['customAt','exAt','rateAt'])if(validTime(x[k]))o[k]=x[k]
+    }else if(x.mode==='custom'){
+      for(const k of ['targetC','targetD']){
+        const n=number(x[k]);
+        if(n>0&&!(k==='targetC'?[3700,4000]:[275,300]).includes(n))o[k]=String(x[k])
+      }
+    }
     return o
   }
-  function validQuote(x){
-    return Number.isInteger(x?.rate)&&x.rate>0&&x.rate<=1000000&&Number.isInteger(x.time)&&
-      x.time>=fallback.time&&x.time<=Date.now()+5*minute&&Number.isInteger(x.checked)&&x.checked>=x.time&&x.checked<=Date.now()+minute
+  function validTime(t){return Number.isSafeInteger(t)&&t>0&&t<=Date.now()+5*minute}
+  const positive=n=>Number.isFinite(n)&&n>0&&n<1000000;
+  const live=(t,age)=>validTime(t)&&Date.now()-t<age;
+  function validRecord(obj,kind){
+    if(obj?.league!==league||!validTime(obj.time)||!validTime(obj.checked)||obj.time>obj.checked+5*minute)return false;
+    if(kind==='fx')return positive(obj.c)&&positive(obj.x)&&['watch','economy'].includes(obj.source);
+    return obj.item==='headhunter'&&positive(obj.d)&&Number.isSafeInteger(obj.count)&&obj.count>=10
   }
-  const cached=loadData(rateKey);
-  let quote=validQuote(cached)?cached:fallback, wallet=readPrefs(), manual=!!wallet.rate;
-  function calculate(data){
-    const rate=data.rate||quote.rate;
-    const [c,d]=data.mode==='custom'?[data.targetC,data.targetD]:offers[data.mode].map(n=>n*1000);
-    const sum=data.chaos*1000+data.divine*rate,prices=[c*1000,d*rate];
-    const target=Math.min(...prices),missing=Math.max(0,target-sum);
-    const fraction=Math.min(1,sum/target);
-    const percent=fraction===1?'100':fraction>0&&fraction<.0005?'<0,1':fmt(Math.min(99.9,fraction*100),1);
-    const options=prices.map((cost,i)=>{
-      const unit=i?'Divine':'Chaos',scale=i?rate*1000:1e6,owned=i?data.divine:data.chaos;
-      const price=i?d:c,needed=Math.max(0,Math.ceil((cost-sum)/scale));
-      return {unit,price:price/1000,needed,exchange:Math.max(0,price-owned)/1000,best:cost===target}
-    });
-    return {rate,sum,missing,options,fraction,percent:percent+'%',equal:prices[0]===prices[1]}
+  function cached(k,kind){const o=load(k);return validRecord(o,kind)?o:null}
+  let w=prefs(),fx=cached(fxKey,'fx'),index=cached(feedKey,'index');
+  function parseEconomy(data,kind){
+    if(data?.league!==league||!Array.isArray(data.items))throw Error('league');
+    const isFX=kind==='fx',name=isFX?'divine-orb':'headhunter';
+    const item=data.items.find(v=>v.id===name&&v.category===(isFX?'currency':'accessories'));
+    if(!item||item.thinMarket!==false||item.name!==(isFX?'Divine Orb':'Headhunter'))throw Error('item');
+    const out={league,checked:Date.now(),time:Date.parse(item.updatedAt)};
+    if(isFX){
+      if(!(item.volume>0)||item.divine!==1)throw Error('volume');
+      Object.assign(out,{c:item.chaos,x:item.exalted,source:'economy'})
+    }else Object.assign(out,{item:name,d:item.divine,count:item.listings});
+    if(!validRecord(out,kind))throw Error('value');
+    return out
   }
-  function snapshot(){
-    const amounts={mode:wallet.mode};
-    let error='';
-    for(const k of fields){
-      const skip=k==='rate'?!manual:k.startsWith('target')&&wallet.mode!=='custom';
-      const v=skip?0:readNumber(wallet[k],k);
-      const input=$('#hh-'+k,pop);
-      if(input)input.setAttribute('aria-invalid',yes(v===null));
-      if(v===null&&!error)error=k==='rate'?'Введи курс от 0,001 до 1 000 Chaos.':k.startsWith('target')?'Укажи обе цены больше нуля.':'Введи количество сфер от 0 до 999 999. Можно указать до трёх знаков после запятой.';
-      amounts[k]=v;
-    }
-    const msg=$('#hhError',pop);
-    if(msg){msg.hidden=!error;msg.textContent=error}
-    return error?null:calculate(amounts)
+  function parseWatch(data){
+    const get=name=>data.items.find(q=>q.name===name+' Orb'&&q.category==='currency');
+    const a=get('Divine')?.chaos,b=get('Exalted')?.divine;
+    for(const p of [a,b])if(!positive(p?.value)||p.lowConfidence!==false||!(p.volume>0)||!validTime(p.timestamp*1000))throw Error('pair');
+    const out={league,source:'watch',c:a.value,x:1/b.value,time:Math.min(a.timestamp,b.timestamp)*1000,checked:Date.now()};
+    if(!validRecord(out,'fx'))throw Error('value');
+    return out
   }
-  function renderHeader(result){
-    const el=$('.goal'),best=result?.options.find(option=>option.best);
-    const text=!result?'Проверь значения':!result.sum?'Ввести бюджет':!result.missing?'На пояс хватает':'Ещё '+fmt(best.needed)+' '+best.unit;
-    $('.goalnums b',el).textContent=result?.percent||'—';
-    $('.meter span',el).style.width=(result?.fraction||0)*100+'%';
-    $('.goalcaption',el).textContent=text;
-    el.dataset.ready=yes(result?.missing===0);
-    el.setAttribute('aria-label','Копилка Headhunter. '+(result?result.percent+'. ':'')+text)
+  async function getJSON(url){
+    const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),9500);
+    try{
+      const r=await fetch(url,{signal:abort.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+      if(!r.ok)throw Error('unavailable');
+      return await r.json()
+    }finally{clearTimeout(timeout)}
   }
-  function offerCard(offer,equal){
-    const {unit,price,needed,exchange,best}=offer;
-    const tag=best?`<em>${ic('check')}${equal?'Равноценно':'Выгоднее'}</em>`:'';
-    const caption=needed?'Осталось '+fmt(needed)+' '+unit:exchange?'Хватает после обмена':'Хватает без обмена';
-    const hint=!needed&&exchange?`<small>Обменяй ${unit==='Chaos'?'Divine':'Chaos'} на недостающие ${fmt(exchange)} ${unit}.</small>`:'';
-    return `<div class="hhOffer${best?' best':''}"><div class="hhOfferHead"><span>За ${fmt(price)} ${unit}</span>${tag}</div><strong>${caption}</strong>${hint}</div>`
-  }
-  function displayTotal(total,unit){
-    const decimals=unit==='Chaos'?1000:100;
-    const nearest=Math.round(total*decimals);
-    // Never show a full orb at the threshold if the actual balance is short.
-    const rounded=nearest/decimals-(nearest%decimals===0&&nearest/decimals>total+1e-9?1/decimals:0);
-    if(rounded<=0&&total>0)return '<'+fmt(1/decimals)+' '+unit;
-    return (Math.abs(rounded-total)>1e-9?'≈ ':'')+fmt(rounded)+' '+unit
-  }
-  function paint(result){
-    renderHeader(result);
-    const box=$('.hhWallet',pop);
-    if(!box)return;
-    const find=id=>$('#hh'+id,box);
-    const ratio=result?.fraction||0;
-    const pct=result?.percent||'—';
-    find('Percent').textContent=pct;
-    find('Meter').setAttribute('aria-valuenow',String(Math.min(result?.missing?99.9:100,Math.round(ratio*1000)/10)));
-    find('Meter').setAttribute('aria-valuetext',pct);
-    $('span',find('Meter')).style.width=(ratio*100)+'%';
-    $('.hhHero',box).dataset.ready=yes(result?.missing===0);
-    find('TotalC').textContent=result?displayTotal(result.sum/1e6,'Chaos'):'—';
-    find('TotalD').textContent=result?'или '+displayTotal(result.sum/(1000*result.rate),'Divine'):'—';
-    find('Offers').hidden=!result;
-    find('Offers').innerHTML=result?result.options.map(o=>offerCard(o,result.equal)).join(''):'';
-    find('Compare').hidden=!result;
-    if(result){
-      const gap=(result.options[0].price*1000-result.options[1].price*result.rate)/1000;
-      const savings=Math.abs(gap);
-      const cost=savings<1e-9?'Обе цены равны.':'Экономия — '+(savings<.001?'меньше 0,001':fmt(savings))+' Chaos.';
-      find('Compare').textContent=cost+(result.missing?' Прогресс по меньшей цене. Остаток округлён вверх.':' Перед обменом проверь курс и запас золота.');
-      find('Maps').innerHTML=result.missing?`<table><thead><tr><th>Чистыми за 10 карт</th><th>Осталось карт</th></tr></thead><tbody>${[3,6,10,15].map(income=>`<tr><td>${income} Divine</td><td>${fmt(Math.ceil(result.missing/(income*result.rate*100)))}</td></tr>`).join('')}</tbody></table>`:'<p>Бюджета уже хватает по этому курсу.</p>';
-    }else find('Maps').textContent='Проверь поля копилки.';
-    find('Custom').hidden=wallet.mode!=='custom';
-    for(const b of $$('[data-offer]',box))b.setAttribute('aria-pressed',yes(b.dataset.offer===wallet.mode));
-    find('Manual').hidden=!manual;
-    find('Toggle').textContent=manual?'Вернуть авто':'Свой курс';
-    find('Toggle').setAttribute('aria-pressed',yes(manual));
-    find('Refresh').disabled=loading;
-    find('Refresh').hidden=manual;
-    find('Refresh').innerHTML=ic('reset')+(loading?'Проверяю…':'Обновить');
-    const r=manual?readNumber(wallet.rate,'rate'):quote.rate;
-    find('Rate').textContent=r?'1 Divine ≈ '+fmt(r/1000)+' Chaos':'Укажи свой курс';
-    const stale=Date.now()-quote.time>3*60*minute;
-    const last=stamp(quote.time)+' по Киеву';
-    find('Stamp').innerHTML=manual?'Использую твой курс. Обновление выключено.':
-      `${external('poe.watch',home)}<span>· ${last}</span>`+
-      (failed||stale||(!quote.checked&&!loading)?`<span class="hhWarning">${failed?'Не удалось обновить. ':''}${stale?'Курс устарел.':'Сохранённый курс.'}</span>`:quote.checked&&!loading?`<span>· Проверено в ${stamp(quote.checked).split(' ').pop()}</span>`:'');
-    find('Save').textContent=storageOK?'Бюджет хранится только в этом браузере.':'Хранилище отключено. После перезагрузки бюджет сбросится.';
+  async function fetchFX(){
+    try{
+      const r=parseEconomy(await getJSON(feed+'prices.json'),'fx');
+      if(live(r.time,3*hour))return r
+    }catch{}
+    return parseWatch(await getJSON(watchUrl))
   }
   async function refresh(force=false){
-    if(manual||loading||(!force&&Date.now()-quote.checked<15*minute))return;
-    loading=true;
-    paint(snapshot());
-    const ctrl=new AbortController();
-    const timeout=setTimeout(()=>ctrl.abort(),9000);
+    if(loading)return;
+    const wait=force?5*minute:15*minute;
+    const now=Date.now();
+    // A failed quote must not block the other source or a later change of mode.
+    const due=(k,o)=>!live(load(k+'.attempt').at,5*minute)&&(!o||now-o.checked>=wait);
+    const needFX=!w.manual&&due(fxKey,fx);
+    const needIndex=w.mode==='market'&&due(feedKey,index);
+    if(!needFX&&!needIndex){
+      if(force)say('Сводки проверяются не чаще раза в 5 минут');
+      return
+    }
+    if(needFX)write(fxKey+'.attempt',{at:now});
+    if(needIndex)write(feedKey+'.attempt',{at:now});
+    loading=true;paint();
     try{
-      const response=await fetch(source,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-cache'});
-      if(!response.ok)throw new Error('No exchange data');
-      const data=await response.json();
-      // The price.chaos field is a 24h mean. Use the latest direct Divine/Chaos pair.
-      const pair=data.items.find(x=>x.name==='Divine Orb'&&x.category==='currency')?.chaos;
-      const next={rate:Math.round(pair?.value*1000),time:pair?.timestamp*1000,checked:Date.now()};
-      if(!pair||!validQuote(next)||next.time<quote.time||!Number.isFinite(pair.value)||pair.lowConfidence!==false||!(pair.volume>0))throw new Error('Invalid exchange quote');
-      quote=next;
-      writeData(rateKey,quote);failed=false;
-
-    }catch{failed=true}
-    finally{clearTimeout(timeout);loading=false;paint(snapshot())}
+      const tasks=[];
+      if(needFX)tasks.push((async()=>{
+        try{
+          const r=await fetchFX();
+          if(!live(r.time,3*hour)||fx&&r.time<fx.time)throw Error('stale');
+          fx=r;write(fxKey,fx);failedFX=false
+        }catch{failedFX=true}
+      })());
+      if(needIndex)tasks.push((async()=>{
+        try{
+          const r=parseEconomy(await getJSON(feed+'uniques.json'),'index');
+          if(index&&r.time<index.time)throw Error('stale');
+          index=r;write(feedKey,index);failedIndex=false
+        }catch{failedIndex=true}
+      })());
+      await Promise.all(tasks)
+    }finally{loading=false;paint();if(!document.hidden&&pop.open&&$('.hhWallet',pop))refresh()}
+  }
+  function autoQuote(x){
+    // Prefer the newer dated, roll-specific observation while it is fresh.
+    if(live(sample.at,day)&&(!index||index.time<sample.at))
+      return {kind:'pair',price:groupEx/x,time:sample.at};
+    // Reprice using the independent HH index. The historical spread is an estimate.
+    if(index&&live(index.time,2*day)&&index.time>=Date.UTC(2027,0,1))
+      return {kind:'index',price:index.d*groupEx/sample.median,time:index.time};
+    return null
+  }
+  function calculate(a,c,x,chosen){
+    const funds=(a.chaos||0)/c+(a.divine||0),reserve=a.reserve;
+    const limit=Math.max(0,funds-reserve),cost=chosen.price+reserve;
+    const difference=cost-funds;
+    const enough=difference<1e-9,missing=enough?0:difference;
+    const share=enough?1:Math.min(funds/cost,.99999999);
+    const percent=enough?'100':share>0&&share<.0005?'<0,1':fmt(Math.min(99.9,share*100),1);
+    const offers=[];
+    if(chosen.kind==='custom'){
+      for(const unit of ['D','C']){
+        const amount=a['target'+unit];if(!amount)continue;
+        const price=unit==='C'?amount/c:amount;
+        const shortage=price+reserve-funds;
+        const exchange=unit==='D'?Math.max(0,amount+reserve-a.divine):Math.max(0,amount-a.chaos);
+        offers.push({amount,unit,best:Math.abs(price-chosen.price)<1e-9,shortage:shortage>1e-9?shortage:0,exchange,
+          saveD:unit==='C'?Math.max(0,reserve-a.divine):0})
+      }
+    }
+    for(const o of offers){
+      const isD=o.unit==='D';
+      const amount=o.saveD||o.exchange;
+      o.take=up(amount,0);
+      o.pay=up(isD||o.saveD?o.take*c:o.take/c,0);
+      const available=isD?a.chaos:o.saveD?a.chaos-o.amount:a.divine-reserve;
+      o.executable=!o.shortage&&o.pay<=available+1e-9
+    }
+    const verify=enough&&offers.length>0&&!offers.some(o=>o.executable);
+    return {a,c,x,funds,reserve,limit,cost,missing,enough,verify,share,percent:percent+'%',chosen,offers}
+  }
+  function state(){
+    const a=Object.fromEntries(fields.map(k=>[k,number(w[k])]));
+    const issues={},s={issues,problem:'',expired:'',data:null,c:0,x:0};
+    for(const k of ['chaos','divine']){
+      if(Number.isNaN(a[k]))issues[k]='Введи сумму от 0 до 999 999,999.';
+      if(a[k]===null)a[k]=0
+    }
+    if(!Number.isFinite(a.reserve))issues.reserve='Укажи запас в Divine. Можно поставить 0.';
+    if(w.manual){
+      if(!positive(a.rate))issues.rate='Укажи, сколько Chaos дают за 1 Divine.';
+      if(!positive(a.exRate))issues.exRate='Укажи, сколько Exalted дают за 1 Divine.';
+      if(!live(w.rateAt,3*hour))s.expired='rate';
+      s.c=a.rate;s.x=a.exRate
+    }else if(fx&&live(fx.time,3*hour)){s.c=fx.c;s.x=fx.x}
+    if(w.mode==='custom'){
+      for(const k of ['targetD','targetC'])if(a[k]!==null&&!positive(a[k]))issues[k]='Укажи цену больше нуля или очисти поле.';
+      if(!a.targetC&&!a.targetD&&!issues.targetC&&!issues.targetD)s.problem='Укажи цену в одной валюте. Вторую добавь, если есть ещё один лот.';
+      if(!s.problem&&!s.expired&&!live(w.customAt,3*hour))s.expired='custom'
+    }else if(w.mode==='ex'){
+      if(a.targetX===null)s.problem='Введи лимит из поиска в Exalted.';else if(!positive(a.targetX))issues.targetX='Цена в Exalted должна быть больше нуля.';
+      if(!s.expired&&a.targetX&& !live(w.exAt,3*hour))s.expired='ex'
+    }
+    if(Object.keys(issues).length)s.problem=Object.values(issues)[0];
+    else if(s.expired)s.problem=s.expired==='rate'?'Своему курсу больше 3 часов. Проверь обе валюты.':'Цене больше 3 часов. Сверь её с лотом или вернись к оценке.';
+    else if(!s.c||!s.x)s.problem=loading?'Обновляю курсы…':'Нет свежего курса. Обнови данные или введи свой курс.';
+    if(s.problem)return s;
+    const chosen=w.mode==='market'?autoQuote(s.x):w.mode==='ex'?{kind:'ex',price:a.targetX/s.x,time:w.exAt}:
+      {kind:'custom',price:Math.min(a.targetD||Infinity,a.targetC?a.targetC/s.c:Infinity),time:w.customAt};
+    if(!chosen){s.problem=loading?'Проверяю цену HH…':'Свежей цены HH нет. Введи цену лота или эквивалент в Exalted.';return s}
+    s.data=calculate(a,s.c,s.x,chosen);
+    return s
+  }
+  const find=id=>$('#hh'+id,pop);
+  const moreD=n=>fmt(up(n))+' Divine';
+  const moreC=n=>fmt(up(n,0))+' Chaos';
+  const amountD=n=>fmt(down(n))+' Divine';
+  function renderHeader(s){
+    const el=$('.goal'),r=s.data,estimate=w.mode!=='custom';
+    const text=!r&&!(number(w.chaos)||number(w.divine))?'Ввести бюджет':!r?(s.expired?'Сверь данные':loading?'Обновляю…':'Уточнить цену'):
+      !r.funds?'Ввести бюджет':r.enough?(estimate?'Сверь цену HH':r.verify?'Сверь обмен':'Хватает по цене'):
+      (estimate?'Осталось ≈ ':'Осталось ')+moreD(r.missing);
+    $('.goalnums b',el).textContent=r?(estimate?'≈ ':'')+r.percent:'—';
+    $('.meter span',el).style.width=(r?.share||0)*100+'%';
+    $('.goalcaption',el).textContent=text;
+    el.dataset.ready=yes(!!r?.enough&&!estimate&&!r.verify);
+    el.setAttribute('aria-label','Копилка Headhunter. '+(estimate?'Оценка. ':'')+(r?r.percent+'. ':'')+text)
+  }
+  function card(o,r){
+    const isD=o.unit==='D',unit=isD?'Divine':'Chaos';
+    const tag=r.offers.length===2&&o.best&&!r.offers.every(v=>v.best)?`<em>${ic('check')}Выгоднее</em>`:'';
+    const need=o.shortage?(isD?moreD(o.shortage):moreC(o.shortage*r.c)):'';
+    let line=need?'Ещё '+need:r.reserve?'Хватает с запасом':'Хватает по курсу',tip='';
+    if(!o.shortage){
+      if(!o.executable){line='Проверь округление';tip='С учётом целых сфер может не хватить. Сверь курс и запас.'}
+      else if(o.saveD)tip='Докупи '+fmt(o.take)+' Divine для запаса за ≈ '+fmt(o.pay)+' Chaos.'
+      else if(o.exchange>1e-9)tip='I Want · '+fmt(o.take)+' '+unit+'<br>I Have · ≈ '+fmt(o.pay)+(isD?' Chaos':' Divine');
+      else tip='Обмен не нужен.'
+    }
+    return `<div class="hhOffer${o.best?' best':''}"><div class="hhOfferHead">За ${fmt(o.amount)} ${unit}${tag}</div><strong>${line}</strong>${tip?`<small>${tip}</small>`:''}</div>`
+  }
+  // A local URL only. Never request or prefetch the trade site.
+  let lastLimit=-1;
+  async function searchLink(limit){
+    const link=find('Trade');
+    if(!link||limit===lastLimit)return;
+    lastLimit=limit;link.hidden=true;link.removeAttribute('href');
+    if(limit<1||!Number.isSafeInteger(limit)||!window.CompressionStream)return;
+    const stats=[['implicit.stat_1416292992',2],['explicit.stat_3261801346',18],['explicit.stat_3299347043',50]];
+    const query={status:{option:'securable'},name:'Headhunter',type:'Heavy Belt',
+      stats:[{type:'and',filters:stats.map(([id,min])=>({id,value:{min}}))}],
+      filters:{misc_filters:{filters:{corrupted:{option:'false'},identified:{option:'true'}}},
+      trade_filters:{filters:{price:{max:limit}}}}};
+    try{
+      const json=JSON.stringify(query);
+      const gzip=new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'));
+      const bytes=new Uint8Array(await new Response(gzip).arrayBuffer());
+      const unpacked=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+      if(unpacked!==json||limit!==lastLimit||!link.isConnected)return;
+      const suffix=btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+      link.href='https://www.pathofexile.com/trade2/search/poe2/'+encodeURIComponent(league)+'/'+suffix;
+      link.textContent='Сверить до '+fmt(limit)+' Ex ↗';
+      link.hidden=false
+    }catch{link.hidden=true}
+  }
+  function paint(){
+    const s=state(),r=s.data;
+    renderHeader(s);
+    const box=$('.hhWallet',pop);
+    if(!box||!pop.open)return;
+    const priceMode=w.mode==='custom',estimate=!priceMode;
+    for(const b of $$('[data-offer]',box))b.setAttribute('aria-pressed',yes(b.dataset.offer===w.mode));
+    for(const k of fields)$('#hh-'+k,box).setAttribute('aria-invalid',yes(!!s.issues[k]));
+    find('Custom').hidden=!priceMode;find('Ex').hidden=w.mode!=='ex';find('Manual').hidden=!w.manual;
+    find('Error').textContent=s.problem;find('Error').hidden=!s.problem;
+    find('Confirm').hidden=!s.expired||!!Object.keys(s.issues).length;
+    find('Confirm').textContent=s.expired==='rate'?'Курсы проверены':'Цена проверена';
+    find('Percent').textContent=r?(estimate?'≈ ':'')+r.percent:'—';
+    find('Caption').textContent=estimate?'Прогресс по оценке':'Прогресс по лоту';
+    find('TotalC').textContent=r?'≈ '+amountD(r.funds):'—';
+    find('TotalD').textContent=r?'или ≈ '+fmt(down(r.funds*r.c))+' Chaos':'';
+    const meter=find('Meter');
+    if(r)meter.setAttribute('aria-valuenow',String(r.enough?100:Math.min(99.9,Math.round(r.share*1000)/10)));
+    else meter.removeAttribute('aria-valuenow');
+    meter.setAttribute('aria-valuetext',r?r.percent:s.problem);
+    $('span',meter).style.width=(r?.share||0)*100+'%';
+    $('.hhHero',box).dataset.ready=yes(!!r?.enough&&!estimate&&!r.verify);
+    find('Result').hidden=!r;find('Offers').hidden=!priceMode||!r;
+    find('Offers').innerHTML=priceMode&&r?r.offers.map(o=>card(o,r)).join(''):'';
+    find('Rate').textContent=s.c&&s.x&&!s.issues.rate&&!s.issues.exRate?
+      '1 Divine ≈ '+fmt(s.c)+' Chaos ≈ '+fmt(s.x)+' Ex':'Курс не задан';
+    find('Toggle').textContent=w.manual?'Автокурс':'Свой курс';
+    find('Toggle').setAttribute('aria-pressed',yes(w.manual));
+    find('Refresh').disabled=loading;
+    find('Refresh').hidden=w.manual&&w.mode!=='market';
+    find('Refresh').innerHTML=ic('reset')+(loading?'Обновляю…':'Обновить');
+    find('Save').textContent=storageOK?'Суммы и запас сохраняются в этом браузере.':'Хранилище отключено. После перезагрузки суммы сбросятся.';
+    let fxInfo=w.manual?'Курс введён вручную'+(w.rateAt?' · '+stamp(w.rateAt):''):fx?
+      'Курс · '+stamp(fx.time)+(fx.source==='watch'?' · '+external('poe.watch','https://poe.watch/poe2/exchange'):''):'Нет данных о курсе';
+    const fxWarning=!w.manual&&(failedFX||fx&&!live(fx.time,3*hour));
+    const indWarning=w.mode==='market'&&failedIndex;
+    find('Stamp').innerHTML=`<span>${fxInfo} · Киев</span>${fxWarning?'<span class="hhWarning">Курс не обновился.</span>':''}${indWarning?'<span class="hhWarning">Сводка HH не обновилась.</span>':''}`;
+    let note='';
+    if(w.mode==='market'){
+      if(r?.chosen.kind==='pair')note='Оценка по двум группам лотов · '+stamp(sample.at)+' по Киеву';
+      else if(r?.chosen.kind==='index')note='Цена HH за '+stamp(index.time,true)+' · поправка по статам от '+stamp(sample.at,true);
+      else note='Оценка по двум парам характеристик';
+      note+='. Сверь все три условия на трейде.'
+    }else if(w.mode==='ex')note='Лимит поиска в Exalted служит ориентиром. Продавец может просить другую сумму.';
+    else note=r?.offers.length===2?'Прогресс по более дешёвому лоту. Сравнивай цены после обмена.':'Введи одну цену продавца. Второе поле нужно только для сравнения.';
+    if(w.mode!=='market'&&r)note+=' Введено '+stamp(r.chosen.time)+' по Киеву.';
+    find('Source').textContent=note;
+    find('MarketNote').textContent=index?
+      'Последняя общая сводка за '+stamp(index.time,true)+' · '+fmt(index.d)+' Divine, '+fmt(index.count)+' объявлений.':'Общая сводка ещё не загружена.';
+    find('MarketTime').textContent=index?'Запрос сводки · '+stamp(index.checked)+' по Киеву.':'';
+    if(!r){find('Maps').textContent='Уточни данные для расчёта.';searchLink(positive(s.x)&&!s.expired?up((autoQuote(s.x)?.price||0)*s.x,0):0);return}
+    const {chosen,reserve,limit,c,x,cost,missing}=r;
+    const label=priceMode?'Цена лота':w.mode==='ex'?'Лимит поиска':'Оценка HH';
+    find('PriceLabel').textContent=label;
+    find('PriceD').textContent=(estimate?'≈ ':'')+fmt(chosen.price,2)+' Divine';
+    find('PriceOther').textContent='≈ '+fmt(chosen.price*c,0)+' Chaos · '+fmt(up(chosen.price*x,0))+' Ex';
+    find('Goal').textContent=fmt(cost,2)+' Divine';
+    find('GoalNote').textContent=reserve?'с запасом '+fmt(reserve)+' Divine':'без запаса';
+    find('Left').textContent=!r.enough?'Ещё ≈ '+moreD(missing):estimate?'Цель по оценке достигнута':r.verify?'Проверь обмен':'Хватает по введённой цене';
+    find('LeftOther').textContent=!r.enough?'или ≈ '+moreC(missing*c):estimate?'Проверь цену лота и курс':r.verify?'Учти округление до целой сферы':'Перед обменом сверь курс и золото';
+    find('Limit').textContent=(reserve?'На пояс после вычета запаса доступно ':'На пояс доступно ')+amountD(limit)+' или ≈ '+fmt(down(limit*c,0))+' Chaos.';
+    find('Maps').innerHTML=missing?`<table><thead><tr><th>Чистыми за 10 карт</th><th>Осталось карт</th></tr></thead><tbody>${[3,6,10,15].map(income=>`<tr><td>${income} Divine</td><td>${Math.ceil(missing*10/income-1e-9)}</td></tr>`).join('')}</tbody></table>`:'<p>Проверь подходящие лоты и текущий курс обмена.</p>';
+    searchLink(up(chosen.price*x,0))
   }
   function commit(){
-    const result=snapshot();
-    if(result)writeData(key,{...wallet,rate:manual?wallet.rate:''});
-    paint(result)
+    const saved={...w};
+    for(const k of fields)if(Number.isNaN(number(w[k])))saved[k]='';
+    write(key,saved);paint()
   }
-  function input(k,label,placeholder='0'){
-    return `<label><span>${label}</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="18" id="hh-${k}" data-budget="${k}" placeholder="${placeholder}" value="${e(wallet[k])}" aria-describedby="hhError"></label>`
+  function field(k,label,hint='0'){
+    return `<label><span>${label}</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="18" id="hh-${k}" data-budget="${k}" placeholder="${hint}" value="${e(w[k])}" aria-describedby="hhError"></label>`
   }
   function open(){
-    wallet=readPrefs();manual=!!wallet.rate;
+    w=prefs();lastLimit=-1;
     if(location.hash!=='#budget'){
       beforeOpen=location.hash;
       try{history.replaceState(null,'','#budget')}catch{}
     }
     showDialog('Копилка Headhunter',`<div class="hhWallet">
       <div class="hhHero">
-        <div><span class="hhTitle">Собрано</span><strong id="hhPercent"></strong></div>
+        <div><span class="hhTitle" id="hhCaption"></span><strong id="hhPercent"></strong></div>
         <div class="hhTotal"><span class="hhTitle">Общий бюджет</span><strong id="hhTotalC"></strong><span id="hhTotalD"></span></div>
-        <div id="hhMeter" class="meter" role="progressbar" aria-label="Собрано на Headhunter" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+        <div id="hhMeter" class="meter" role="progressbar" aria-label="Собрано на Headhunter с запасом" aria-valuemin="0" aria-valuemax="100"><span></span></div>
       </div>
-      <div class="hhFields hhBudget" role="group" aria-label="Сколько у тебя сфер">
-        ${input('chaos','Chaos Orb')}<span class="hhPlus" aria-hidden="true">+</span>${input('divine','Divine Orb')}
+      <div class="hhFields hhBudget" role="group" aria-label="Мои накопления">
+        ${field('chaos','Chaos')}<span class="hhPlus" aria-hidden="true">+</span>${field('divine','Divine')}
+        ${field('reserve','Запас на резисты, Divine')}
       </div>
-      <div class="hhModes"><strong>Цена пояса</strong><div class="hhButtons" role="group" aria-label="Цель накопления">
-        ${sub('С запасом','reserve',false,'offer')}${sub('Минимум','minimum',false,'offer')}${sub('Своя','custom',false,'offer')}
-      </div></div>
-      <div id="hhCustom" class="hhFields" hidden>${input('targetC','Цена в Chaos')}${input('targetD','Цена в Divine')}</div>
-      <div id="hhOffers" class="hhOffers" role="status" aria-live="polite" aria-atomic="true"></div>
-      <p class="hhNote" id="hhCompare"></p>
+      <div class="hhModes"><div class="hhButtons" role="group" aria-label="Откуда взять цену">
+        ${sub('Рынок','market',false,'offer')}${sub('Цена лота','custom',false,'offer')}${sub('В Exalted','ex',false,'offer')}
+      </div><a id="hhTrade" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" hidden></a></div>
+      <div class="hhSpec"><span>2 Charm Slots</span><i></i><span>18+ Dexterity</span><i></i><span>50+ Life</span><i></i><span>Без осквернения</span></div>
+      <div id="hhCustom" class="hhFields" hidden>${field('targetC','Цена в Chaos','—')}${field('targetD','Цена в Divine','—')}</div>
+      <div id="hhEx" class="hhFields hhManual" hidden>${field('targetX','Exalted Orb Equivalent','90 000')}</div>
+      <p id="hhError" class="hhError" role="alert" hidden></p>
+      <button type="button" class="btn sm smTop" id="hhConfirm" hidden></button>
+      <div id="hhResult" class="hhResult" role="status" aria-live="polite" aria-atomic="true" hidden>
+        <div><span id="hhPriceLabel"></span><b id="hhPriceD"></b><small id="hhPriceOther"></small></div>
+        <div><span>Цель</span><b id="hhGoal"></b><small id="hhGoalNote"></small></div>
+        <div class="hhMissing"><b id="hhLeft"></b><small id="hhLeftOther"></small></div>
+        <p id="hhLimit"></p>
+      </div>
+      <div id="hhOffers" class="hhOffers" hidden></div>
+      <p id="hhSource" class="hhNote"></p>
       <div class="hhRate"><b id="hhRate"></b>
         <div class="hhButtons">
           <button id="hhRefresh" type="button" class="btn sm"></button>
           <button id="hhToggle" type="button" class="btn sm" aria-controls="hhManual"></button>
         </div>
       </div>
-      <div id="hhManual" class="hhFields hhManual" hidden>${input('rate','Сколько Chaos за 1 Divine','13,424')}</div>
-      <p id="hhError" class="hhError" role="alert" hidden></p>
-      <div id="hhStamp" class="hhStamp" aria-live="polite"></div>
-      <p id="hhSave" class="hhNote"></p>
+      <div id="hhManual" class="hhFields" hidden>${field('rate','Chaos за 1 Divine','—')}${field('exRate','Exalted за 1 Divine','—')}</div>
+      <div class="hhCredit"><div id="hhStamp" class="hhStamp" aria-live="polite"></div>${external('Price data from POE 2 Economy','https://poe2economy.com/')}</div>
       <div class="hhExtras">
-        ${detail('Как считать обмен',`<p>Обе суммы вверху — один и тот же бюджет. Выбирай один из двух вариантов покупки. Для оплаты в Chaos умножаю твои Divine на курс и прибавляю Chaos. Для оплаты в Divine делю Chaos на курс и прибавляю Divine.</p><p>Для каждого предложения показываю, сколько целых сфер ещё нужно накопить после обмена. Курс ориентировочный. В Currency Exchange перед обменом проверь нужное направление, объём и золото.</p><p>Цены HH заданы по предложениям на 30.12.2026. Изменить их можно кнопкой «Своя». Курс для Conquerors of Wraeclast проверяется при открытии копилки, если прошло 15 минут. Можно обновить его вручную.</p>`)}
-        ${detail('Сколько карт до цели',`<p>Оценка по более дешёвому варианту, если курс и цена сохранятся. Доход указан после всех затрат.</p><div id="hhMaps" class="smTop"></div>`)}
-        ${detail('Что проверить перед покупкой',`<div class="strip">${call('<b>До покупки проверь оба Weapon Sets.</b> Без сопротивлений пояса из разбора 27.12 предварительно останется около 42 / 75 / 36 / 28. Прежде чем менять пояс, посчитай стоимость компенсации. Старый сохрани.')}</div>`+
-info('Жизнь, атрибуты и эффект','На поясе из разбора 156 Life, у Headhunter 40–60 и по 10–20 Strength и Dexterity. Разница на самих вещах 96–116 Life до других бонусов. Если меняешь перчатки, проверь требование лука 163 Dexterity. Усиление от убитых редких на 60 секунд в оценку текущего урона не входит.')+
-action(go('Проверить проходки','loot/passes','btn','loot'),go('Сравнение серий','loot/series','btn','clock')))}
+        ${detail('Откуда цена и как её проверить',`<p><b>Точный вариант.</b> Открой «Сверить» и посмотри цену продавца. В «Цена лота» введи её в исходной валюте. Если до указанного лимита пусто, подними Max в своём поиске. Лимит служит для сравнения и может превышать твой бюджет.</p>
+        <p>Ссылка ищет опознанный Headhunter на Heavy Belt без осквернения, с нужными слотами, ловкостью и жизнью. Режим Instant Buyout, все валюты. Трейд открываешь только ты.</p>
+        <p><b>Оценка.</b> У ${external('POE2WAY',wayUrl)} есть цены по парам статов. На 01.01.2027 указанные суммы отделяли четверть самых дешёвых предложений.</p>
+        <table><thead><tr><th>Свойства HH</th><th>Цена в Ex</th></tr></thead><tbody><tr><td>2 слота и 18–19 Dex · 129 лотов</td><td>${fmt(sample.dex)}</td></tr><tr><td>2 слота и 50–55 Life · 150 лотов</td><td>${fmt(sample.life)}</td></tr></tbody></table>
+        <p>Беру большую из двух сумм. Это ориентир для обычного пояса, точного среза по трём условиям нет. В течение суток использую эту выборку, пока она свежее общей цены HH. Затем обновляю оценку вместе с ценой Headhunter в Divine. Коэффициент равен отношению ${fmt(groupEx)} к медиане всех обычных HH в тот день (${fmt(sample.median)} Ex). Надбавка за статы может меняться.</p>
+        <p><span id="hhMarketNote"></span> <span id="hhMarketTime"></span> Для расчёта нужна сводка HH моложе 48 часов, курс и ручная цена моложе 3 часов. Дата относится к цене самого предмета.</p>`)}
+        ${detail('Как считать обмен',`<p>Складываю Divine и стоимость твоих Chaos в Divine. Цель равна цене HH плюс запас на резисты. Запас учитывается один раз. Прогресс показывает долю всей цели.</p><p>Для покупки за Chaos оставь запас в Divine и обменяй лишь недостающую сумму. Для покупки за Divine сначала посчитай, сколько нужно докупить с учётом запаса. В Currency Exchange проверь I Want, I Have, доступный объём и золото. Курсы в двух направлениях могут отличаться.</p><p>Кнопка «Свой курс» позволяет указать оба курса из игры. Автопроверка идёт при открытии и раз в 15 минут, пока страница видна. Ручные цены и курсы нужно подтвердить через 3 часа. <span id="hhSave"></span></p>`)}
+        ${detail('Сколько карт до цели',`<p>Если курс и цена сохранятся. Доход указан после затрат.</p><div id="hhMaps" class="smTop"></div>`)}
+        ${detail('Что проверить перед покупкой',`<p>Проверь сопротивления и оба Weapon Sets. После замены пояса и кольца луку может не хватить Dexterity. Сначала проверь требование на луке. Сохрани старые вещи, пока не проверишь новый комплект.</p>`+
+        action(go('Проверить проходки','loot/passes','btn','loot'),go('Сравнение серий','loot/series','btn','clock')))}
       </div>
     </div>`);
     const box=$('.hhWallet',pop);
     box.addEventListener('input',ev=>{
       const k=ev.target.dataset.budget;
       if(!fields.includes(k))return;
-      wallet[k]=ev.target.value;
+      // Editing one expired offer must not renew an unrelated old price.
+      if((k==='targetC'||k==='targetD')&&!live(w.customAt,3*hour)){
+        const other=k==='targetD'?'targetC':'targetD';
+        w[other]='';$('#hh-'+other,box).value=''
+      }
+      w[k]=ev.target.value;
+      if(prices.includes(k))w[w.mode+'At']=Date.now();
+      if(k==='rate'||k==='exRate')w.rateAt=Date.now();
       commit()
     });
     box.addEventListener('click',ev=>{
       const b=ev.target.closest('button');
       if(!b)return;
-      if(b.dataset.offer){
-        wallet.mode=b.dataset.offer;
-        commit()
+      if(modes.includes(b.dataset.offer)){
+        w.mode=b.dataset.offer;commit();refresh()
       }else if(b.id==='hhRefresh')refresh(true);
-      else if(b.id==='hhToggle'){
-        manual=!manual;
-        if(manual){
-          wallet.rate=String(quote.rate/1000).replace('.',',');
-          const field=$('#hh-rate',box);
-          field.value=wallet.rate;
-          commit();field.select()
-        }else{wallet.rate='';commit();refresh()}
+      else if(b.id==='hhConfirm'){
+        const k=state().expired;
+        if(k){w[k+'At']=Date.now();commit()}
+      }else if(b.id==='hhToggle'){
+        w.manual=!w.manual;
+        if(w.manual){
+          w.rateAt=Date.now();
+          w.rate=fx&&live(fx.time,3*hour)?String(+fx.c.toFixed(3)).replace('.',','):'';
+          w.exRate=fx&&live(fx.time,3*hour)?String(+fx.x.toFixed(3)).replace('.',','):'';
+          for(const k of ['rate','exRate'])$('#hh-'+k,box).value=w[k]
+        }
+        commit();
+        if(!w.manual)refresh()
       }
     });
-    paint(snapshot());refresh()
+    paint();refresh()
   }
   function resume(){
-    if(pop.open&&$('.hhWallet',pop)){paint(snapshot());refresh();return}
-    wallet=readPrefs();manual=!!wallet.rate;
-    const latest=loadData(rateKey);
-    if(validQuote(latest)&&latest.time>=quote.time)quote=latest;
-    const result=snapshot();
-    renderHeader(result);
-    if(result?.sum)refresh()
+    const active=pop.open&&$('.hhWallet',pop);
+    if(!active)w=prefs();
+    fx=cached(fxKey,'fx')||fx;index=cached(feedKey,'index')||index;
+    paint();
+    if(!document.hidden&&(active||number(w.chaos)||number(w.divine)))refresh()
   }
-  window.addEventListener('storage',ev=>{if((ev.key===key||ev.key===rateKey)&&!pop.open)resume()});
+  window.addEventListener('storage',ev=>{if([key,fxKey,feedKey,legacy].includes(ev.key))resume()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
+  window.addEventListener('pageshow',ev=>{if(ev.persisted)resume()});
+  setInterval(()=>{if(!document.hidden)resume()},minute);
   pop.addEventListener('close',()=>{
     if(pop.open||!$('.hhWallet',pop))return;
     if(location.hash==='#budget'&&beforeOpen)try{history.replaceState(null,'',beforeOpen)}catch{}
@@ -2378,7 +2669,7 @@ function sourcesDialog(){
 showDialog('Источники и допущения',
 note('Path of Exile 2 · Conquerors of Wraeclast · 1.0.1. Ritual и мастера обновлены 28 декабря 2026. Срезы по остальной добыче от 27 декабря. Время указано по Киеву.')+
 `<div class="strip">${facts([['Экономика','Для Ritual использованы цены POE 2 Economy 28 декабря с 18:00 до 20:00 и пример Currency Exchange 56–58 chaos за голову. Прочие ориентиры за 27 декабря. Срез 15:22–15:23, повторная сверка 16:01–16:02. Temple Tablet в 16:33. Цены по сводкам, точные свойства, число применений и сделки не подтверждены. Курс в копилке обновляется независимо от этих примеров.'],['Персонаж','Ответы, четыре скрина Map History, обновление профиля в 16:46 и разбор камней от 27 декабря. Расчётные значения зависят от комплектов и активных эффектов.'],['Деревья','Геометрия Атласа и пяти механик по vaal.tools. Genesis сверена с Exiles Base. Для валюты изменён последний выбор, для колец и амулетов взяты варианты Caster и Absent. Для поясов собран отдельный путь на четыре основы. Порядок и подсказки подобраны для Ice Shot.'],['Мастера','Названия 36 бонусов и эффекты сверены по PoE2DB и PoExile 1.0.1. Позиции даны по порядку PoExile. По снимкам Jado проверены все четыре выбранные ячейки, а также Long Days и нижний ряд. Для Doryani и Hilda при расхождении смотри название в игре.'],['Ограничения','Саму игру сайт не открывает. Все мастера открыты по сообщению от 28 декабря. Доход за час и число попыток в повторном бою с The Bodach не проверены. Раскладка не считывается из игры. Отметки локального файла и сайта в сети независимы.']])}</div>`+
-`<h3>Копилка Headhunter</h3><p>Курс Divine в Chaos берём из последней часовой сводки ${external('poe.watch','https://poe.watch/poe2/exchange')} для Conquerors of Wraeclast. Запрос не содержит твоих сумм. Цены пояса от 30.12.2026 заданы вручную. Сверка курса · ${external('Price data from POE 2 Economy','https://poe2economy.com/')}.</p>`+
+`<h3>Копилка Headhunter</h3><p>Для Conquerors of Wraeclast использую ${external('Price data from POE 2 Economy','https://poe2economy.com/')} и резервный источник курсов ${external('poe.watch','https://poe.watch/poe2/exchange')}. Поправка на свойства пояса основана на двух группах ${external('POE2WAY','https://www.poe2way.com/market/uniques?league=Conquerors+of+Wraeclast&q=Headhunter&variant=standard')} от 01.01.2027. Точное совпадение проверяй вручную. Твои суммы остаются в браузере.</p>`+
 `<h3>Справочники и замеры</h3>${entries(sources).map(([title,links])=>detail(e(title),`<div class="sources">${links.map(([n,u])=>external(n,u)).join('')}</div>`)).join('')}`+
 detail('Иллюстрации',note('Три оригинальные иллюстрации созданы встроенным инструментом генерации изображений. Встроены в этот HTML в формате WebP. Иконки условные, в игре вид предмета может отличаться.')+artNotes.map(([name,txt])=>detail(name,`<p lang="en">${e(txt)}</p>`,false,'miniDetails')).join(''))+
 `<div class="strip">${note('Неофициальная шпаргалка. Path of Exile и связанные названия принадлежат Grinding Gear Games. Сайт не связан с разработчиком игры.')}</div>`)
