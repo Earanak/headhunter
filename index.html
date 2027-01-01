@@ -628,7 +628,17 @@ body[data-page="temple"] main{padding-top:12px}
 .hhBudget label:last-child>span:before{display:none}
 .hhBudget input{padding-inline:9px}
 .hhModes{border-top:1px solid var(--border);padding-top:var(--g)}
-#hhTrade{font-size:.96rem;font-weight:600;line-height:1.45}
+.hhTrades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:var(--g)}
+.hhTrade{--tone:#e4ceff;--line:#ac87d7;--fill:#392c4b;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:2px 11px;text-decoration:none;color:var(--tone);background:linear-gradient(110deg,var(--fill),#231f30);border:1px solid var(--line);border-radius:10px;min-height:56px;padding:12px 9px;font-size:1.03rem;line-height:1.3;font-weight:650;text-align:center}
+#hhTradeDivine{--tone:#ffe2a3;--line:#ce9d54;--fill:#493621}
+.hhTrade>span{display:inline-flex;align-items:center;gap:8px}
+.hhTrade .ico{width:1.04em;height:1.04em;stroke-width:2}
+.hhTrade strong{font-weight:700;color:#fff;overflow-wrap:anywhere}
+.hhTrade strong::after{content:" ↗";color:var(--tone);font-weight:500}
+.hhTrade[href]:hover,.hhTrade[href]:focus-visible{border-color:var(--tone);box-shadow:inset 0 0 0 1px var(--tone);color:white}
+.hhTrade[aria-disabled=true]{color:var(--soft);border-color:var(--edge);background:#211e2b;cursor:default}
+.hhTrade[aria-disabled=true] strong::after{content:none}
+.hhWallet #hhSearchNote{margin:7px 0 0;font-size:.94rem;line-height:1.32;color:var(--soft)}
 .hhSpec{display:flex;align-items:center;flex-wrap:wrap;gap:3px 11px;font-size:.95rem;font-weight:600;color:var(--pale);margin:13px 0}
 .hhSpec i{width:4px;height:4px;transform:rotate(45deg);background:var(--brass)}
 .hhResult{display:grid;grid-template-columns:1.24fr .85fr 1.15fr;align-items:stretch;border-radius:12px;overflow:hidden;border:1px solid #584d64;background:linear-gradient(100deg,#292635,#211e2d)}
@@ -675,7 +685,8 @@ body[data-page="temple"] main{padding-top:12px}
   .hhRate b{font-size:.96rem}
   .hhModes .hhButtons{display:grid;grid-template-columns:.8fr 1.15fr 1fr;width:100%;flex:1 0 100%}
   .hhModes .subtab{padding-inline:4px;white-space:normal}
-  #hhTrade{font-size:.97rem}
+  .hhTrades{gap:9px}.hhTrade{flex-direction:column;padding:10px 4px}
+  .hhTrade .ico{display:none}
   .hhHero{grid-template-columns:44% 54%}
   .hhHero .hhTitle{font-size:.9rem}
   #hhPercent{font-size:clamp(25px,7.6vw,2.4rem)}
@@ -699,6 +710,7 @@ body[data-page="temple"] main{padding-top:12px}
   .hhResult>div+div{border-left:0;border-top:1px solid #584d64}
   .hhSpec{grid-template-columns:1fr}
   .hhModes .subtab{overflow-wrap:anywhere}
+  .hhTrades{grid-template-columns:1fr}.hhTrade{flex-direction:row}
   .hhRate .hhButtons{grid-template-columns:1fr}
 }
 :root[data-size="2"] .hhBudget{grid-template-columns:1fr auto 1fr}
@@ -2196,9 +2208,9 @@ function createWallet(){
   const down=(n,digits=2)=>Math.floor(n*10**digits+1e-7)/10**digits;
   const fields=['chaos','divine','reserve','targetC','targetD','targetX','rate','exRate'];
   // POE2WAY p25 in Ex for two separate stat pairs per variant. Use one index base for both.
-  const sample={at:Date.UTC(2027,0,1,18,23),median:93755.61,
-    standard:{dex:91755.48,life:88813.04,dexCount:129,lifeCount:150},
-    corrupted:{dex:87642,life:85450.37,dexCount:137,lifeCount:184}};
+  const sample={at:Date.UTC(2027,0,1,19,18),median:93755.61,
+    standard:{dex:87833.37,life:88741.61,dexCount:176,lifeCount:173},
+    corrupted:{dex:84584.25,life:85450.37,dexCount:168,lifeCount:184}};
   const pairPrice=v=>Math.max(v.dex,v.life);
   // Regression: no dated Chaos or Divine preset may drive the meter. Expired data cannot signal readiness.
   const session={};
@@ -2419,29 +2431,69 @@ function createWallet(){
     }
     return `<div class="hhOffer${o.best?' best':''}"><div class="hhOfferHead">За ${fmt(o.amount)} ${unit}${tag}</div><strong>${line}</strong>${tip?`<small>${tip}</small>`:''}</div>`
   }
-  // A local URL only. Never request or prefetch the trade site.
-  let lastLimit=-1;
-  async function searchLink(limit){
-    const link=find('Trade');
-    if(!link||limit===lastLimit)return;
-    lastLimit=limit;link.hidden=true;link.removeAttribute('href');
-    if(limit<1||!Number.isSafeInteger(limit)||!window.CompressionStream)return;
-    const stats=[['implicit.stat_1416292992',2],['explicit.stat_3261801346',18],['explicit.stat_3299347043',50]];
+  // Build locally. Never request or prefetch trade. Each price must specify its own currency.
+  const tradeUnits=['Chaos','Divine'];
+  const minDex=10;
+  function tradeLimits(r){
+    const {chosen,a,c}=r;
+    if(chosen.kind==='custom'){
+      return {Chaos:a.targetC??down(a.targetD*c,0),Divine:a.targetD??down(a.targetC/c,0)}
+    }
+    if(chosen.kind==='ex')return {Chaos:down(chosen.price*c,0),Divine:down(chosen.price,0)};
+    return {Chaos:up(chosen.searchMax*c,0),Divine:up(chosen.searchMax,0)}
+  }
+  async function searchLink(unit,limit){
+    const link=find('Trade'+unit);
+    const key=String(limit);
+    if(link.dataset.limit===key)return;
+    link.dataset.limit=key;
+    link.removeAttribute('href');
+    link.setAttribute('aria-disabled','true');
+    const label=$('strong',link);
+    label.textContent='—';
+    if(!Number.isFinite(limit)||limit<=0||limit>Number.MAX_SAFE_INTEGER)return;
+    const option=unit.toLowerCase();
+    const stats=[['implicit.stat_1416292992',2],['explicit.stat_3261801346',minDex],['explicit.stat_3299347043',50]];
     const query={status:{option:'securable'},name:'Headhunter',type:'Heavy Belt',
       stats:[{type:'and',filters:stats.map(([id,min])=>({id,value:{min}}))}],
       filters:{misc_filters:{filters:{identified:{option:'true'}}},
-      trade_filters:{filters:{price:{max:limit}}}}};
+      trade_filters:{filters:{price:{option,max:limit}}}}};
     try{
       const json=JSON.stringify(query);
       const gzip=new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'));
       const bytes=new Uint8Array(await new Response(gzip).arrayBuffer());
       const unpacked=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-      if(unpacked!==json||limit!==lastLimit||!link.isConnected)return;
+      if(!link.isConnected||link.dataset.limit!==key)return;
+      if(unpacked!==json)throw Error('gzip');
       const suffix=btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
       link.href='https://www.pathofexile.com/trade2/search/poe2/'+encodeURIComponent(league)+'/'+suffix;
-      link.textContent='Сверить до '+fmt(limit)+' Ex ↗';
-      link.hidden=false
-    }catch{link.hidden=true}
+      label.textContent='до '+fmt(limit);
+      link.removeAttribute('aria-disabled')
+    }catch{
+      if(link.isConnected&&link.dataset.limit===key){
+        label.textContent='Ссылка недоступна';delete link.dataset.limit
+      }
+    }
+  }
+  function renderSearch(s){
+    const r=s.data;
+    let limits,caption='';
+    if(r){
+      limits=tradeLimits(r);
+      caption=r.chosen.kind==='custom'?'Лимиты по ценам лотов. Если указана одна цена, вторую пересчитываю по курсу.':
+        r.chosen.kind==='ex'?'Лимиты по введённой сумме в Exalted.':'Лимиты поиска по более дорогому варианту HH.';
+      if(limits.Divine>r.limit+1e-9||limits.Chaos>r.limit*r.c+1e-9)caption+=' В выдаче могут быть лоты дороже твоего бюджета.'
+    }else if(w.mode==='market'&&!s.expired&&!Object.keys(s.issues).length&&positive(s.c)&&positive(s.x)){
+      // The price feed can age out independently of the exchange rate.
+      const budget=(number(w.divine)||0)+(number(w.chaos)||0)/s.c-number(w.reserve);
+      if(budget>0){
+        limits={Chaos:down(budget*s.c,0),Divine:down(budget,0)};
+        caption='Без оценки HH поиск ограничен твоим бюджетом за вычетом запаса.'
+      }
+    }
+    for(const unit of tradeUnits)searchLink(unit,limits?.[unit]||0);
+    find('SearchNote').textContent=caption;
+    find('SearchNote').hidden=!caption
   }
   function paint(){
     const s=state(),r=s.data;
@@ -2494,15 +2546,16 @@ function createWallet(){
       if(quote?.kind==='pair')note='Оценки по парам свойств от '+stamp(sample.at)+' по Киеву.';
       else if(quote?.kind==='index')note='Общая цена HH за '+stamp(index.time,true)+'. Разница между вариантами по данным от '+stamp(sample.at,true)+'.';
       else note='Для обоих вариантов нужны свежие данные.';
-      if(quote)note+=' Цель по меньшей оценке, поиск до большей.';
-    }else if(w.mode==='ex')note='Лимит поиска в Exalted служит ориентиром. Продавец может просить другую сумму.';
+      if(quote)note+=' Прогресс по более дешёвому варианту.';
+    }else if(w.mode==='ex')note='Цена в Exalted служит ориентиром. Поиск идёт отдельно за Chaos и за Divine.';
     else note=r?.offers.length===2?'Прогресс по более дешёвому лоту. Сравнивай цены после обмена.':'Введи одну цену продавца. Второе поле нужно только для сравнения.';
     if(w.mode!=='market'&&r)note+=' Введено '+stamp(r.chosen.time)+' по Киеву.';
     find('Source').textContent=note;
     find('MarketNote').textContent=index?
       'Последняя общая сводка за '+stamp(index.time,true)+' · '+fmt(index.d)+' Divine, '+fmt(index.count)+' объявлений.':'Общая сводка ещё не загружена.';
     find('MarketTime').textContent=index?'Запрос сводки · '+stamp(index.checked)+' по Киеву.':'';
-    if(!r){find('Maps').textContent='Уточни данные для расчёта.';searchLink(positive(s.x)&&!s.expired?up((autoQuote(s.x)?.searchMax||0)*s.x,0):0);return}
+    renderSearch(s);
+    if(!r){find('Maps').textContent='Уточни данные для расчёта.';return}
     const {chosen,reserve,limit,c,x,cost,missing}=r;
     const label=priceMode?'Цена лота':w.mode==='ex'?'Лимит поиска':chosen.standard===chosen.corrupted?'Оценка HH':
       chosen.corrupted<chosen.standard?'Осквернённый HH':'Обычный HH';
@@ -2515,7 +2568,6 @@ function createWallet(){
     find('LeftOther').textContent=!r.enough?'или ≈ '+moreC(missing*c):estimate?'Проверь цену лота и курс':r.verify?'Учти округление до целой сферы':'Перед обменом сверь курс и золото';
     find('Limit').textContent=(reserve?'На пояс после вычета запаса доступно ':'На пояс доступно ')+amountD(limit)+' или ≈ '+fmt(down(limit*c,0))+' Chaos.';
     find('Maps').innerHTML=missing?`<table><thead><tr><th>Чистыми за 10 карт</th><th>Осталось карт</th></tr></thead><tbody>${[3,6,10,15].map(income=>`<tr><td>${income} Divine</td><td>${Math.ceil(missing*10/income-1e-9)}</td></tr>`).join('')}</tbody></table>`:'<p>Проверь подходящие лоты и текущий курс обмена.</p>';
-    searchLink(up((chosen.searchMax??chosen.price)*x,0))
   }
   function commit(){
     const saved={...w};
@@ -2526,7 +2578,7 @@ function createWallet(){
     return `<label><span>${label}</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="18" id="hh-${k}" data-budget="${k}" placeholder="${hint}" value="${e(w[k])}" aria-describedby="hhError"></label>`
   }
   function open(){
-    w=prefs();lastLimit=-1;
+    w=prefs();
     if(location.hash!=='#budget'){
       beforeOpen=location.hash;
       try{history.replaceState(null,'','#budget')}catch{}
@@ -2543,8 +2595,8 @@ function createWallet(){
       </div>
       <div class="hhModes"><div class="hhButtons" role="group" aria-label="Откуда взять цену">
         ${sub('Рынок','market',false,'offer')}${sub('Цена лота','custom',false,'offer')}${sub('В Exalted','ex',false,'offer')}
-      </div><a id="hhTrade" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" hidden></a></div>
-      <div class="hhSpec"><span>2 Charm Slots</span><i></i><span>18+ Dexterity</span><i></i><span>50+ Life</span><i></i><span>Обычные и осквернённые</span></div>
+      </div></div>
+      <div class="hhSpec"><span>2 Charm Slots</span><i></i><span>${minDex}+ Dexterity</span><i></i><span>50+ Life</span><i></i><span>Обычные и осквернённые</span></div>
       <div id="hhCustom" class="hhFields" hidden>${field('targetC','Цена в Chaos','—')}${field('targetD','Цена в Divine','—')}</div>
       <div id="hhEx" class="hhFields hhManual" hidden>${field('targetX','Exalted Orb Equivalent','90 000')}</div>
       <p id="hhError" class="hhError" role="alert" hidden></p>
@@ -2555,6 +2607,10 @@ function createWallet(){
         <div class="hhMissing"><b id="hhLeft"></b><small id="hhLeftOther"></small></div>
         <p id="hhLimit"></p>
       </div>
+      <div class="hhTrades" role="group" aria-label="Поиск Headhunter · Instant Buyout" aria-describedby="hhSearchNote">
+        ${tradeUnits.map(unit=>`<a class="hhTrade" id="hhTrade${unit}" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" aria-disabled="true"><span>${ic('search')}За ${unit}</span><strong>—</strong></a>`).join('')}
+      </div>
+      <p id="hhSearchNote" hidden></p>
       <div id="hhOffers" class="hhOffers" hidden></div>
       <div class="hhCompare" id="hhCompare" role="group" aria-label="Оценки двух вариантов HH" hidden>
         <span data-hh-variant="standard">Обычный <b></b></span>
@@ -2570,18 +2626,18 @@ function createWallet(){
       <div id="hhManual" class="hhFields" hidden>${field('rate','Chaos за 1 Divine','—')}${field('exRate','Exalted за 1 Divine','—')}</div>
       <div class="hhCredit"><div id="hhStamp" class="hhStamp" aria-live="polite"></div>${external('Price data from POE 2 Economy','https://poe2economy.com/')}</div>
       <div class="hhExtras">
-        ${detail('Откуда цена и как её проверить',`<p><b>Точный вариант.</b> Открой «Сверить» и посмотри цену продавца. В «Цена лота» введи её в исходной валюте. Если до указанного лимита пусто, подними Max в своём поиске. Лимит служит для сравнения и может превышать твой бюджет.</p>
-        <p>В поиске оба варианта опознанного Headhunter на базе Heavy Belt. Для каждого нужны 2 Charm Slots, 18+ Dexterity и 50+ Life. Режим Instant Buyout, все валюты. Трейд открываешь только ты.</p>
-        <p><b>Как считаю.</b> У POE2WAY есть отдельные сводки для ${external('обычных',wayUrl)} и ${external('осквернённых',corruptUrl)} поясов. Для всех трёх условий вместе нет точной цены. Ниже показана граница четверти самых дешёвых предложений на 01.01.2027 в Exalted.</p>
+        ${detail('Откуда цена и как её проверить',`<p><b>За Chaos</b> и <b>За Divine</b> открывают два разных поиска. В каждом продавец просит только указанную валюту. Сверь <b>Asking Price</b> и введи сумму на вкладке «Цена лота». Если видишь подходящий пояс в каждой валюте, заполни оба поля.</p>
+        <p>Оба поиска включают опознанные Headhunter на базе Heavy Belt, обычные и Corrupted. Условия — 2 Charm Slots, ${minDex}+ Dexterity, 50+ Life и Instant Buyout. Поиск открывается только по твоему нажатию.</p>
+        <p><b>Как считаю.</b> У POE2WAY есть отдельные сводки для ${external('обычных',wayUrl)} и ${external('осквернённых',corruptUrl)} поясов. Цены с тремя условиями сразу нет. Для нижней границы ${minDex}+ Dexterity беру группу 10–14 Dex. В таблице — граница четверти самых дешёвых предложений на 01.01.2027 в Exalted.</p>
         <table class="hhPairs"><thead><tr><th scope="col">Свойства</th><th scope="col">Обычный</th><th scope="col">Corrupted</th></tr></thead><tbody>
-          ${[['dex','2 слота и 18–19 Dex'],['life','2 слота и 50–55 Life']].map(([stat,label])=>`<tr><td>${label}</td>${[sample.standard,sample.corrupted].map(v=>`<td>${fmt(v[stat],0)} Ex<small>${v[stat+'Count']} лотов</small></td>`).join('')}</tr>`).join('')}
+          ${[['dex','2 слота и 10–14 Dex'],['life','2 слота и 50–55 Life']].map(([stat,label])=>`<tr><td>${label}</td>${[sample.standard,sample.corrupted].map(v=>`<td>${fmt(v[stat],0)} Ex<small>${v[stat+'Count']} лотов</small></td>`).join('')}</tr>`).join('')}
         </tbody></table>
-        <p>В каждом столбце беру большую сумму. Из двух оценок выбираю меньшую для копилки. Кнопка «Сверить» в режиме «Рынок» охватывает обе цены. В остальных режимах использую твою цену или лимит.</p>
+        <p>В каждом столбце беру большую сумму. Для прогресса выбираю меньшую из двух оценок. Для поиска на вкладке «Рынок» беру большую и округляю вверх до целой сферы в каждой валюте. Запас на резисты в цену пояса не входит.</p>
         <p>Первые сутки использую эти цены, пока они свежее общей сводки HH. Затем обе оценки меняются вместе с общей ценой HH в Divine. Для пересчёта делю каждую оценку в Ex на медиану обычных HH в день сравнения (${fmt(sample.median)} Ex). Реальная разница может измениться.</p>
         <p><span id="hhMarketNote"></span> <span id="hhMarketTime"></span> Для расчёта нужна сводка HH моложе 48 часов, курс и ручная цена моложе 3 часов. Дата относится к цене самого предмета.</p>`)}
         ${detail('Как считать обмен',`<p>Складываю Divine и стоимость твоих Chaos в Divine. Цель равна цене HH плюс запас на резисты. Запас учитывается один раз. Прогресс показывает долю всей цели.</p><p>Для покупки за Chaos оставь запас в Divine и обменяй лишь недостающую сумму. Для покупки за Divine сначала посчитай, сколько нужно докупить с учётом запаса. В Currency Exchange проверь I Want, I Have, доступный объём и золото. Курсы в двух направлениях могут отличаться.</p><p>Кнопка «Свой курс» позволяет указать оба курса из игры. Автопроверка идёт при открытии и раз в 15 минут, пока страница видна. Ручные цены и курсы нужно подтвердить через 3 часа. <span id="hhSave"></span></p>`)}
         ${detail('Сколько карт до цели',`<p>Если курс и цена сохранятся. Доход указан после затрат.</p><div id="hhMaps" class="smTop"></div>`)}
-        ${detail('Что проверить перед покупкой',`<p><b>Если видишь Corrupted</b>, проверь строку <b>When stealing … instead …</b>. Если она есть, пояс заменяет указанный эффект другим на 20 секунд. Остальные украденные эффекты работают 60 секунд. Обычной Divine Orb изменить характеристики уже нельзя. ${external('Свойства HH','https://poe2db.tw/us/Headhunter')}</p><p>Проверь сопротивления и оба Weapon Sets. После замены пояса и кольца луку может не хватить Dexterity. Сначала проверь требование на луке. Сохрани старые вещи, пока не проверишь новый комплект.</p>`+
+        ${detail('Что проверить перед покупкой',`<p><b>Если видишь Corrupted</b>, проверь строку <b>When stealing … instead …</b>. Если она есть, пояс заменяет указанный эффект другим на 20 секунд. Остальные украденные эффекты работают 60 секунд. Обычной Divine Orb изменить характеристики уже нельзя. ${external('Свойства HH','https://poe2db.tw/us/Headhunter')}</p><p><b>Запас Dexterity.</b> Если лук требует 163 Dex и у тебя ровно 163, любая потеря ловкости отключит лук. Перед сменой кольца или амулета проверь, сколько Dex останется. При близкой цене 15–20 Dex на HH дадут больше свободы.</p><p>Учитывай бонусы ко всем атрибутам, требования камней, Spirit и сопротивления. Проверь оба Weapon Sets. Сохрани старые вещи до проверки нового комплекта.</p>`+
         action(go('Проверить проходки','loot/passes','btn','loot'),go('Сравнение серий','loot/series','btn','clock')))}
       </div>
     </div>`);
