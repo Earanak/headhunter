@@ -500,10 +500,26 @@ body[data-page="temple"] main{padding-top:12px}
 .templeBar .subtab{padding:9px 13px}
 .templeBar .btn{white-space:nowrap}
 .templeBar .btn .ico{flex-shrink:0}
-@media(max-width:1399px){.templeBar .mininav{flex:1 0 100%;order:3}.templeBar .sprite{width:2.15rem;height:2.15rem}.templeBar .subtab{flex:1 1 auto}.templeBar{gap:7px 15px}}
+@media(max-width:1579px){.templeBar .mininav{flex:1 0 100%;order:3}.templeBar .sprite{width:2.15rem;height:2.15rem}.templeBar .subtab{flex:1 1 auto}.templeBar{gap:7px 15px}}
 @media(max-width:800px){.templeBar .mininav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.templeBar .subtab{padding:8px 5px;overflow-wrap:anywhere}.templeBar h2{font-size:1.33rem}}
 @media(max-width:620px){.templeBar .mininav{grid-template-columns:1fr 1fr}.templeBar h2{font-size:1.25rem}.templeBar .sprite{display:none}.templeBar .btn{font-size:.84rem}.templeBar .subtab{font-size:min(.94rem,4.3vw)}.templeBar{gap:10px 6px}.templeBar .btn .ico{display:none}}
 @media(max-width:410px){.templeBar .btn{display:none}}
+.templeKit .section-title{flex-wrap:wrap;gap:8px}
+.templeLoad{margin:0;display:grid;gap:10px}
+.templeLoad>div{display:flex;gap:6px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#181620;border:1px solid var(--border);border-radius:12px;padding:13px 16px}
+.templeLoad>div:first-child{border-color:#4e9887;background:#182f2e}
+.templeLoad dt{font-weight:600;color:var(--soft)}
+.templeLoad dd{margin:0;color:var(--pale);font-size:1.13rem;font-weight:650}
+.templeLoad>div:first-child dd{color:var(--mint)}
+.templeLoad small{display:block;font-size:.92rem;font-weight:400;margin-top:2px}
+.templeRx code{font-size:max(.95rem,17px)}
+.templeRx .copyFeedback:empty{display:none}
+.templeRx .rxrow{margin-block:16px 7px}
+.templeRx .rxrow strong{color:var(--pale)}
+.templeKit .strip{margin-top:16px}.templeKit .fact .link{display:inline;font-size:inherit;min-height:0;text-decoration:underline;text-underline-offset:.18em}
+.templeKit .sources{display:flex;flex-wrap:wrap;gap:6px 16px}
+@media(max-width:800px){.templeBar .subtab:last-child{grid-column:1/-1}}
+@media(max-width:610px){.templeLoad>div{align-items:flex-start;flex-direction:column}.templeRx .rxrow .btn{padding:8px 10px}.templeRx code{padding:10px 12px}}
 /* Headhunter wallet */
 .banner .goal{border:1px solid #ac885039;padding-inline:10px 14px;background:linear-gradient(110deg,#13101b55,#32293680);font-variant-numeric:tabular-nums}
 .banner .goal:hover{background-color:#3025359c;border-color:#b18a54}
@@ -717,7 +733,7 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
 ul{padding-left:1.2em}ul li+li{margin-top:10px}li::marker{color:var(--gold)}
 .links a{display:inline-block;margin-right:13px;margin-block:3px}
 code{display:inline-block;background:var(--bg);padding:.2em .5em;border-radius:5px;color:#fcdda3;overflow-wrap:anywhere;font-size:.97rem;max-width:100%}
-.copy{font-size:.92rem}.strong{font-weight:650}
+.strong{font-weight:650}
 @media(min-width:1200px) and (max-height:820px){.route-tabs{margin-bottom:10px}.route-tabs button{padding:9px 12px}section{margin-top:12px}.pad{padding:18px 22px}.stack{gap:12px}.steps li+li{margin-top:10px}}
 @media(max-width:1210px){.treegrid{grid-template-columns:minmax(0,1.4fr) minmax(335px,1fr)}.origin{font-size:15px}.route-tabs{display:grid;grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1040px){.panes,.treegrid,.two{grid-template-columns:1fr}#atlas{max-width:830px;margin:auto}.preview svg{max-height:560px}.stack{gap:14px}#nodeDesc{min-height:auto}.preview{order:2}.treebox{order:2}.lookup{grid-template-columns:1fr}#treeList{grid-template-columns:1fr}}
@@ -744,7 +760,7 @@ details,summary,#nodeDesc{scroll-margin-top:calc(var(--nav,64px) + 1rem)}
 <figcaption id="legend"></figcaption></figure>
 <article class="box pad stack" id="directions">
 <div class="stack" id="walk" aria-live="polite"></div>
-<div class="actions"><button id="back">← Назад</button><button id="forward" class="action"></button><a id="jump" class="push" href="#tree">Дерево</a></div>
+<div class="actions"><button id="back">← Назад</button><button id="forward" class="action"></button><a id="toTablets" href="#tablets">Таблички и RegEx</a><a id="jump" class="push" href="#tree">Дерево</a></div>
 </article>
 </div>
 <div class="note detailsblock">
@@ -752,13 +768,6 @@ details,summary,#nodeDesc{scroll-margin-top:calc(var(--nav,64px) + 1rem)}
 <div class="stack"><div class="calc"><label>В запасе <input id="cr" type="number" inputmode="numeric" min="0" max="60" step="1" value="18"></label><output id="runs" for="cr"></output></div>
 <p>Я бы начал с <strong>18–30</strong>, чтобы спокойно посмотреть несколько раздач. Игре достаточно 6. При 60/60 сначала потрать часть запаса. Первый маршрут может занять много попыток. Когда дорога готова, удобный ритм — один заход за ключом, следующий за Атзири. 12 кристаллов на такую пару хватит только при удачной раздаче.</p>
 <p>Если обычный фарм интереснее, ходи в храм по мере накопления. Ежедневной нормы нет. Сравнивай доход за всё время вместе с зарядкой и перестройкой.</p></div></details>
-<details><summary>Какие Waystone, таблички и мастера взять</summary>
-<div class="stack"><p><strong>На картах Lira Vaal</strong> маяки есть изначально. Продолжай привычные T15 с удобными для тебя модами. Можешь совместить с Ritual. Закрывай саму карту, если хочешь очко дерева Temple. Для очков смотри на регион, а не только на наличие маяка.</p>
-<p><strong>Вне региона</strong> для подзарядки поставь Temple Tablet. Подойдёт и простая. Если целенаправленно собираешь кристаллы, можешь отдать под Temple Tablet все три слота шестимодового T15. На 4–5 модах доступно два. Три слота и Corrupted для входа в храм не требуются. Низкие карты могут снизить уровень храма.</p>
-<p><strong>Для поиска в английской вкладке</strong> начни со всех табличек. Узкая строка находит свойство с шансом 5–10% получить ещё один кристалл. Повышение числа монстров — отдельный бонус. Если узкий поиск пуст, используй обычные таблички, без Chaos Orb.</p>
-<div class="row"><code>"temple tablet"</code><button class="copy">Копировать</button></div><div class="row"><code>"temple tablet" "additional crystal"</code><button class="copy">Копировать</button></div>
-<p class="small">Строки сверены с английским описанием. В клиенте не проверены.</p>
-<p><strong>Мастер</strong> — оставь Jado с уже выбранным Partial Translations. Это случайное усиление явных свойств табличек. Для знакомства с боссом оставь Untold Histories выключенным. С ним Pinnacle Boss получает на 35% меньше урона. Прирост добычи из сундука за счёт этого узла не подтверждён.</p></div></details>
 </div>
 </section>
 <section id="page-tree" hidden>
@@ -925,7 +934,7 @@ function drawPage(){
 document.body.dataset.page=page;mainNav();
 if(page!=='tree')discardGraph();
 screen.innerHTML=({farm:home,tree:treePage,masters:masterPage,atlas:atlasPage,guide:guidePage,loot:lootPage,build:buildPage,temple:templePage})[page]();
-if(page==='temple'&&part!=='profit'){
+if(page==='temple'&&$('#templeSlot',screen)){
  templeView??=createTempleView();
  $('#templeSlot').append(templeView.host);
  templeView.showPage(part,templeArg)
@@ -1519,7 +1528,7 @@ pairs([['Сейчас','18/20 · 4 поддержки'],['Поднять до','
 info('Цена пробы','Проверь пятое место. Только если закрыто — один Perfect Jeweller’s Orb за ≈ 9,1 chaos. Uncut Skill Gem 19 ещё ≈ 0,71 chaos. Вместе около 0,43 div без поддержек. При открытом месте сфера не нужна.')),'duo'),
 panel(section('Что отложить до пояса','loot',more('Все камни','build/gems'))+`<p>Два Ice Shot 21/20 для миражей оценивались вместе примерно в 16,52 div, один Snipe в 9,09, Herald of Ice в 8,72. Сводка не учитывает нужное число гнёзд. До покупки пояса я бы оставил валюту в копилке. Если босс плохо замерзает, сначала отдельно проверь Freeze вместо Fork. Для карт верни Fork.</p>`+`<div class="strip">${note('Срез из разбора от 27.12.2026, 15:21–15:23 по Киеву. Оценка стоимости 21/20 по poecaddy. Наличие и сделки не проверены.')}</div>`))
 }
-const templeTabs={route:'Маршрут',tree:'Дерево · 36',rooms:'Комнаты',help:'Если застрял',tools:'Билдеры и видео',profit:'Доход'};
+const templeTabs={route:'Маршрут',tablets:'Таблички',tree:'Дерево · 36',rooms:'Комнаты',help:'Если застрял',tools:'Билдеры и видео',profit:'Доход'};
 const templeNodes=[["Temple",1186,1609],["Reduced Destabilization",837,1609],["Protected Treasures",449,1609],["Reduced Destabilization",101,1609],["Expanded Designs",245,1359],["Reduced Destabilization",1332,1356],["Stolen Authority",1462,1130],["Reduced Destabilization",1040,1356],["Training and Preparation",1040,1128],["Reduced Destabilization",1325,857],["Bloodrite Vestments",1325,613],["Reduced Destabilization",1547,613],["Atziri's Assets",1548,349],["Reduced Destabilization",1325,349],["Riches of the Empire",1325,120],["Reduced Destabilization",513,1359],["Secrets of the Ancients",781,1359],["Reduced Destabilization",638,1130],["Royal Prerogative",370,1130],["Reduced Destabilization",1619,857],["Reduced Destabilization",1040,857],["Efficient Arteries",1040,613],["Reduced Destabilization",786,613],["Transcendent Progress",786,349],["Reduced Destabilization",766,854],["Power Relays",524,854],["Reduced Destabilization",1040,349],["Xipocado's Machinations",1040,119],["Reduced Destabilization",1534,1606],["Offerings to the Queen",1962,1606],["Reduced Destabilization",2270,1606],["Patrolling Legions",2126,1356],["Reduced Destabilization",1818,1356],["Military Reinforcements",1698,1130],["Reduced Destabilization",1993,1130],["Loyal Gatekeepers",1838,857],["The Lost Architect",1760,613]];
 const templeBooks=[[["Path","Path","Сначала удлини дорогу. Смотри на выходы карточки, они не поворачиваются. На развилке сохрани выход к Архитектору или к ключу. Для соединения нужны совпадающие выходы."],["Smithy","Bronzeworks → Chamber of Iron → Golden Forge → Immaculate Forge","Хорошая первая боковая комната. Добавь рядом Golem Works и подведи питание от Generator. На T3 ищи Masterwork Forge. Если предлагается Take, можно забрать Infuser без риска для экипировки."],["Golem Works","Workshop → Automaton Lab → Stone Legion → Precision of Science","Поставь рядом со Smithy для её улучшения. Саму мастерскую повышает питание от генераторов. Для выхода к боссу не обязательно её развивать."],["Generator","Dynamo → Shrine of Empowerment → Solar Nexus → Infinite Horizon","Питает Smithy, Golem Works, Synthflesh Lab и Transcendent Barracks. Мощность можно передать по Path. Увеличь радиус с помощью соседних Thaumaturge и Sacrificial Chamber. Проверяй подсветку."],["Corruption Chamber","Crimson Hall → Catalyst of Corruption → Locus of Corruption → Rapture of Corruption","Ещё одна цель сбоку. Рядом нужны Thaumaturge и Sacrificial Chamber. На T3 у алтаря можно забрать Architect’s Orb через Take. Использование устройства дестабилизирует комнату."],["Thaumaturge","Thaumaturge's Laboratory → Thaumaturge's Cuttery → Thaumaturge's Cathedral → Thaumaturge's Culmination","Поставь у Corruption Chamber, Alchemy Lab или Generator. Её саму улучшает Sacrificial Chamber. На T3 ищи Gem Corrupter и Crystallised Corruption. Устройство расходует комнату."],["Sacrificial Chamber","Altar of Sacrifice → Hall of Offerings → Apex of Oblation → Empyrean of Blood","Улучшает Thaumaturge, Corruption Chamber и Generator. Поднимается через жертву других комнат. Проверь, что именно потеряешь. На T3 можно получить Vaal Cultivation Orb. Место для жертвы держи вдали от важной развилки."],["Alchemy Lab","Chamber of Souls → Core Machinarium → Grand Phylactory → Decorous Phylactory","Повышает редкость добычи с монстров. Для T3 поставь рядом две Thaumaturge. На станке ищи Core Destabiliser. После использования станка комната дестабилизируется. Размещай сбоку."],["Garrison","Guardhouse → Barracks → Hall of War → Warrior Assembly","Простой боковой тупик для дополнительных пачек. Commander и Armoury повышают уровень. Рядом со Spymaster получится Legion Barracks, рядом с Synthflesh Lab — Transcendent Barracks."],["Commander","Commander's Chamber → Commander's Hall → Commander's Headquarters → Commander's Station","Улучшает соседнюю Garrison. Сам растёт от Garrison и Transcendent Barracks. Повышает эффективность редких монстров. Удобно, если есть место для нескольких казарм."],["Armoury","Depot → Arsenal → Gallery → Royal Reserves","Ставь рядом с Garrison либо Legion Barracks для их улучшения. Её саму улучшают Smithy и Alchemy Lab. Бонус касается гуманоидов."],["Spymaster","Spymaster's Study → Hall of Shadows → Omnipresent Panopticon → Espionage Core","Превращает Garrison в Legion Barracks. Развивается за счёт убийств других Spymaster. Пригодится для храма на редких монстров. Не задерживай ради него поход к боссу."],["Legion Barracks","Viper's Loyals → Elite Legion → Unmatched Legionnaires","Начинается с T2. Больше редких монстров. Повышается от Armoury и Spymaster. Если нужен этот бонус, не ставь вплотную Synthflesh Lab — изменится тип казармы."],["Synthflesh Lab","Prosthetic Research → Synthflesh Sanctum → Crucible of Transcendence → Supremacy of Function","Бонус к опыту. Рядом с Garrison или Legion Barracks получится Transcendent Barracks. Уровень лаборатории повышают Flesh Surgeon и питание Generator."],["Transcendent Barracks","Steelflesh Quarters → Collective Legion → Chamber of the Perfected","Больше магических монстров. Начинается с T2. Улучшай с помощью Synthflesh Lab и Generator. Такая казарма также улучшает Commander."],["Flesh Surgeon","Surgeon's Ward → Surgeon's Theatre → Surgeon's Symphony → Surgical Glory","Поставь по соседству с Synthflesh Lab. На T3 ищи Transcension Device, который даёт модификацию конечности до смерти персонажа. Для первой Атзири можно пропустить."],["Treasure Vault","Sealed Vault","Боковая комната с добычей. После открытия центрального хранилища комната дестабилизируется. Хранилище самой Атзири находится отдельно у входа."]],[["Royal Access Chamber","Ключ · первый приоритет","Получаешь через консоль Архитектора в храме 75+. Оставь пустую клетку перед ключом. Дострой соединение, когда можно попасть и в эту комнату, и к двери Атзири. Внутри активируй устройство."],["Kishara’s Vault","Currency Vault · валюта","Сундуки с валютой. Я бы ставил второй после ключа, если удобно подвести боковой проход. Не занимай клетку для дороги к Атзири."],["Vault of Reverence","Lineage Gems Vault · камень поддержки","Открывай Historic Chest со случайным Lineage Support. Разумная замена Kishara’s Vault, особенно если сюда проще дойти."],["Jiquani’s Vault","Augments Vault · руны","Ищи Rune Cache. Можно взять при удобном расположении. Для основного маршрута не требуется."],["Tablet Research Vault","Tablets Vault · осквернение","Устройство Corrupted Precursor Machine оскверняет табличку. Используй только расходную, которую готов потерять."],["Extraction Chamber","Верстак для извлечения","Вставленные Augments вернутся, сам предмет будет уничтожен. Не клади туда лук или броню, которыми пользуешься."],["Ancient Reliquary Vault","Uniques Vault · уникальная вещь","Обыщи Reliquary Display. Есть смысл, если по пути. Цена предмета заранее неизвестна."],["Terraforming Research","Water · Mountain · Grass · Forest · Swamp · Desert","Комната добавляет храму биом. Доступна через Secrets of the Ancients. На 1.0.1 Hotfix 5 временно отключили дополнительную установку от этой механики. Для первого цикла низкий приоритет."]],[["Juatalotli’s Medallion","Защитить клетку","Защита от следующей дестабилизации одной подходящей комнаты. Если игра разрешает, сохрани дорогую боковую комнату или важное соединение. Ключ всё равно держи отключённым до похода к Атзири."],["Puhuarte’s Medallion","Обновить остаток раздачи","Сначала выставь нужные обычные карточки. Меняет оставшиеся. Полезен, когда недостаёт Path. Карточки Restricted Rooms так не меняются."],["Uromoti’s Medallion","Добавить конкретную комнату","Посмотри тип в тексте. Хорош, когда названная комната завершит полезную связку."],["Quipolatl’s Medallion","Повысить уровень","Добавляет уровень одной комнате, эффект не складывается. Удобно довести T2 до T3 и сразу забрать награду."],["Estazunti’s Medallion","Дополнительная установка","Позволяет поставить ещё одну особую комнату после победы над Архитектором. Используй, когда уже есть хороший второй выбор и место."],["Hayoxi’s Medallion","Поменять особую комнату","Меняет Restricted Room в храме. Используй на ненужной награде. Не трогай Royal Access Chamber."],["Zantipi’s Medallion","Сложность · отложи","Добавляет случайный модификатор Waystone. Моды меняются при новом открытии. Число модов уменьшается на один за каждые десять открытий. Для первого босса я бы пропустил."],["Atziri’s Medallion","Финал · использовать сразу","Особый предмет с Атзири для Atziri’s Vault у входа. Подними до выхода из арены и обыщи хранилище до Close Temple. В запас строительных медальонов его не планируй."]],[["Foyer","Entrance · вход","Стартовая клетка E9 в нашем примере. Сначала найди её и уже по ней ориентируй схему."],["Architect’s Chamber","Xipocado · первое ответвление","Убей Архитектора, пройди к Xipocado’s Console. Первый раз откроются медальоны. Проверь новое положение Архитектора при следующей раздаче."],["Atziri’s Chamber","Цель основной дороги","Комната Атзири открывается после прохождения Royal Access Chamber. Свяжи обе с входом в одном заходе."],["Atziri’s Vault","Сокровищница у входа","После обеих частей боя подбери Atziri’s Medallion. Вернись к началу, открой хранилище и обыщи все сундуки."]]];
 const templeFaqs=[["Можно ли испортить храм первой же карточкой?","<b>Промах стоит времени.</b> Даже если перекрыл удобный поворот, попробуй провести обход. Закрытие каждого захода разрушает часть комнат. Иногда вместо уничтоженной комнаты остаётся Path, если через неё идут другие связи. На освободившихся клетках можно строить дальше.","Мгновенного сброса всей схемы нет. Для старта хватит одной дороги, нескольких боковых комнат и выхода к Архитектору. Не забивай всё поле ради количества."],["Я у входа в Vaal Ruins. Что трогать, если пока не готов?","Если есть подсказка <b>Summon Doryani and Alva</b>, вызови их и поговори с Doryani. До планирования можно остановиться. За кристаллы отвечает Temple Console. Если уже видишь раздачу, не жми Run Temple ради проверки и не закрывай активный храм, пока не забрал добычу.","Сделай снимок всей консоли с доской, карточками, уровнем храма, запасом кристаллов и медальонами. По нему можно разобрать конкретный ход."],["Маяки закрыл, а очков нет. Что проверить?","Серый Vaal Beacon означает завершение события. Для очка дерева заканчивай саму карту в районе <b>Lira Vaal</b>. Наличие Temple Tablet за пределами региона само по себе не даёт очко. Ещё один источник — победы над Атзири в собственном храме."],["Как разыграть первые шесть карточек?","Сначала проследи линию от входа. Из всех Path выбери тот, который продлевает её и оставляет следующий выход. Карточку с хорошим поворотом прибереги для ответвления. Проверь связь с Архитектором.","<b>Пример.</b> Есть прямой Path, развилка, Bronzeworks, Workshop, Guardhouse и Depot. Продли дорогу, развилкой оставь боковой выход. Если консоль разрешает, поставь Bronzeworks рядом с Workshop для улучшения Smithy. На другом свободном боку попробуй Guardhouse рядом с Depot. Оставь свободной следующую клетку прямой. Состав раздачи и выходы у тебя будут другими.","Карточки, которые не удалось поставить, сгорят при запуске. Не закрывай важный выход ради последней лишней комнаты."],["Клетка рядом, но карточка не ставится","Для Path нужно совпадение выходов. Для комнаты ищи примыкание к открытому выходу Path или совместимому соседу. Диагональное касание углами прохода не даёт. Если соседство меняет тип казармы, проверь итог с <b>Alt</b>. Решающее слово за подсветкой консоли."],["Вообще нет нужного Path. Нажимать Skip this hand?","Это совет планировщика. Вначале проверь короткий обход, ремонт разрыва, доступ к Архитектору и боковые улучшения. Если есть Puhuarte’s Medallion, выставь нужные карточки и поменяй остаток.","Обычный запуск просит поставить хотя бы одну карточку. По <a href=\"https://poe2db.tw/us/Version_0.4.0d\">описанию GGG</a> при пустом ходе можно удержать <b>Ctrl</b> и нажать <b>Run Temple</b>. Используй только осознанно. Это полноценный запуск за 6 кристаллов со всеми последствиями закрытия. В 1.0.1 горячую клавишу в игре не проверяли."],["Подошёл к Архитектору, но дверь закрыта","Пройди обычные подключённые комнаты и убей их обитателей. Сверяй условие на двери. В гайдах расходятся оценки нужной доли зачистки. Заранее оставляй доступ к нескольким обычным комнатам. Одних отрезков дороги может оказаться мало."],["Архитектор убит, но ключа нет","Ищи <b>Xipocado’s Console</b> в его комнате. Ключ обозначает <b>Royal Access Chamber</b> на поле. Если квест пишет <b>not strong enough</b>, нужен следующий Архитектор в храме уровня 75+. Проверь именно Area Level храма. Для зарядки продолжай T15.","Посмотри, нет ли уже значка ключа в другой части поля. Если он есть, планируй соединение с ним. Если нет и уровень подходит, не закрывай храм, пока не проверил все варианты консоли."],["Не дают удобную клетку для ключа","Ищи любое разрешённое место без связи с входом, даже если оно в двух ходах от дороги. Сохрани путь к этой точке. Проход можно достроить позже. Избегай обходного соединения через соседнюю комнату.","Если есть только уже подключённые места, осмотри все зелёные клетки ещё раз. Доступный при закрытии ключ обычно пропадёт. Если это случилось, снова победи Архитектора в храме 75+."],["Есть ключ и путь к Атзири, но проход закрыт","Сначала пройди <b>Royal Access Chamber</b> в текущем заходе. Одна установка на поле не открывает дверь. Убей врагов, задействуй устройство в центре и дождись обновления задания. Если появилось <b>Speak to Doryani</b>, поговори с ним. Затем по основной дороге иди к Атзири."],["Что собрать внутри и когда нажимать Close Temple?","У Архитектора сначала используй его консоль. В боковых T3 смотри, есть ли <b>Take</b>, чтобы вынести валюту, не рискуя своей экипировкой. Ряд устройств расходует комнату. Забери медальоны, проверь особые комнаты и сундуки.","В заходе с Атзири пройди обе части боя, подбери её медальон и вернись в <b>Atziri’s Vault</b>. Только когда закончил, закрывай храм. Перед новой раздачей сверь сохранившиеся клетки."],["Почему пока не повторяем «змею» Fubgun?","Цель первого цикла — победить обоих боссов и открыть узлы дерева. Для этого достаточно короткой дороги. В длинной «змее» добычу приносят повторные зачистки уже собранных цепочек. Нужны полный набор очков, время на сборку и запасные боковые комнаты.","Если захочешь перейти на неё, <b>сначала</b> посмотри раздел подготовки в видео. Там важно положение Архитектора. Не начинай с зачистки всей своей доски. Окупаемость при твоём темпе пока неизвестна. <a href=\"#tools\">Открыть видео и билдеры</a>."]];
@@ -1527,7 +1536,7 @@ let templeView=null,templeArg='';
 function templeHash(){return '#temple/'+code+(part==='route'&&!Number(templeArg)?'':'/'+part+(templeArg!==''?'/'+templeArg:''))}
 function templePage(){
  const bar='<div class="templeBar"><h2>'+sprite(7)+'Храм Атзири</h2>'+subnav(templeTabs,'temple',part)+back()+'</div>';
- return bar+(part==='profit'?templeProfit():'<div id="templeSlot"></div>')
+ return bar+(part==='tablets'?templeTablets():part==='profit'?templeProfit():'<div id="templeSlot"></div>')
 }
 function createTempleView(){
 const host=document.createElement('div'),root=host.attachShadow({mode:'open'});
@@ -1563,7 +1572,7 @@ function newTab(){ $$('a[href^=http]').forEach(a=>{a.target='_blank';a.rel='noop
 
 const stages=[
 ['Маяки','Сегодня на картах','На одной карте — две задачи',[
-'Ищи <b>Lira Vaal</b> вокруг <b>Vaal Ruins</b>, справа вверху от старта Атласа. Завершай местные карты ради очков Temple. Твои обычные T15 подходят.',
+'В <b>Lira Vaal</b> к северо-востоку от старта Атласа маяки уже есть. Завершай карты ради очков Temple. При <b>36/36</b> заряжай храм на удобных T15 с <b>Temple Tablet</b>.',
 'У каждого <b>Vaal Beacon</b> убивай монстров в круге, чтобы получить кристалл. Когда значок на миникарте стал серым, можно двигаться дальше.',
 '<b>6 кристаллов</b> дают один заход. Запас до <b>60</b>. Можешь идти дальше по картам. Если квест отправил вниз, поговори с Doryani и Alva, когда игра их покажет. Стройку можно отложить.'
 ],'<strong>Главная цель</strong> — один раз открыть хранилище Атзири. Для этого хватит одной дороги и двух ответвлений. Неудачный ход можно исправить в следующих заходах.','На схеме — один из возможных храмов. Золотой пунктир показывает направление от входа к Атзири.','Показать стройку','Дерево · первые очки','#tree'],
@@ -1599,7 +1608,7 @@ function setPhase(i){
 phase=i;const [_,tag,title,lines,tip,legend,next,jump,link]=stages[i];
 $$('#phases button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
 $('walk').innerHTML='<div class="stamp">'+tag+'</div><h2>'+title+'</h2><ol class="steps">'+lines.map(t=>'<li>'+t+'</li>').join('')+'</ol><p class="call '+([3,4].includes(i)?'risk':'')+'">'+tip+'</p>';
-$('back').hidden=i===0;
+$('back').hidden=i===0;$('toTablets').hidden=i!==0;
 $('forward').textContent=next+' →';$('jump').textContent=jump;$('jump').dataset.inside=link.slice(1);
 $('legend').textContent=legend;
 board(i);
@@ -1659,7 +1668,6 @@ $('board').innerHTML=art;
 }
 function quota(){const n=$('cr').valueAsNumber;$('runs').textContent=Number.isInteger(n)&&n>=0&&n<=60?'Полных заходов — '+Math.floor(n/6)+'. Остаток — '+(n%6)+'.':'Укажи целое число от 0 до 60.'}
 $('cr').oninput=quota;quota();
-$$('.copy').forEach(b=>b.onclick=async()=>{const el=b.previousElementSibling;try{await navigator.clipboard.writeText(el.textContent);b.textContent='Скопировано'}catch{const sel=getSelection();sel.selectAllChildren(el);b.textContent='Нажми Ctrl+C'}setTimeout(()=>b.textContent='Копировать',2400)});
 
 
 // Номера обозначают порядок в этой памятке. Начало веток — номер 0.
@@ -1861,6 +1869,37 @@ $$('a[href^="#"]').forEach(a=>a.dataset.inside=a.getAttribute('href').slice(1));
 newTab();
 return {host, showPage, get phase(){return phase}};
 }
+function templeSearch(){
+ return `<div class="templeRx">
+  ${call('<b>5–10% chance to gain an additional Crystal</b><br>Сначала ставь 10%, затем 9%, 8% и ниже. Даже 5% пригодятся. Magic с этим свойством для зарядки полезнее Rare без него.','good')}
+  ${copyRow('tabTCrystal','С дополнительным кристаллом')}
+  ${copyRow('tabT','Все Temple Tablet')}
+  <div class="strip">${note('Вставь одну строку в поиск сундука на английском. Если первый поиск пуст, ставь обычные Temple Tablet. Проверь uses remaining. Сохрани Chaos Orb для других задач.')}</div>
+ </div>`
+}
+function templeTablets(){
+ const kits=panel(section('Что ставить в Map Device','atlas')+`
+ <dl class="templeLoad">
+  <div><dt>T15 · 6 модов<small>Основной набор</small></dt><dd>3 × Temple Tablet</dd></div>
+  <div><dt>T15 · 4–5 модов<small>1–2 возрождения</small></dt><dd>2 × Temple Tablet</dd></div>
+  <div><dt>City · 4 открытых слота<small>Если выбрана Cartography</small></dt><dd>4 × Temple Tablet</dd></div>
+ </dl>
+ <div class="strip">`+facts([
+  ['Как открыть четвёртый слот',`В City уровня 75+ с шестью модами выбери ${go('History of the Precursors','tree/Atlas/20')} → <b>Cartography</b>. Все таблички получат −25% к эффекту явных свойств. С тремя можно обойтись без этого узла.`],
+  ['Если параллельно ищешь Styrn',`<b>2 × Temple Tablet + 1 × Expedition Tablet.</b> Возьми ${go('Face the Past','tree/Expedition/20')}. У флагов взорви крупный завал, если он появился. Вход называется <b>Tomb of the Fallen Knight</b>.`],
+  ['Мастер и камень','Оставь <b>Jado → Partial Translations</b>. Явные свойства табличек усиливаются на 0–40%. Для трёх слотов хватит шести модов без Vaal Orb.']
+ ])+'</div>');
+ const find=panel(section('RegEx · Temple Tablet','rx')+templeSearch()+
+ `<div class="strip">`+facts([
+  ['Что не ускоряет зарядку','Больше монстров, крупнее пачки или выше редкость сундуков — бонусы к добыче на карте. Кристаллов эти свойства не добавляют.'],
+  ['Что делать на карте','Убей врагов в круге <b>Vaal Beacon</b>. Серый значок означает, что маяк пройден. Для одного <b>Run Temple</b> нужно 6 кристаллов. При 60/60 сначала потрать запас.']
+ ])+'</div>');
+ return `<div class="stack templeKit">`+
+ call('<b>При 36/36</b> заряжай храм на удобных T15. В <b>Lira Vaal</b> маяки уже есть. На обычной карте без маяков нужна хотя бы одна <b>Temple Tablet</b>. Её свойства действуют только на карте с маяками.','cool')+
+ split(kits,find,'duo')+
+ info('Уровень храма и подготовка к боссу','Уровень карт, где ты получил кристаллы, влияет на уровень храма. Для ключа у Архитектора проверь уровень храма 75+. На первую встречу с боссом оставь у Jado выключенным Untold Histories. С этим узлом Pinnacle Boss получает на 35% меньше урона. Прирост добычи из хранилища за счёт узла не подтверждён.')+
+ `<div class="row sources">${external('Свойства маяков','https://poe2db.tw/us/Vaal_Beacon')}${external('Условия в City','https://poe2db.tw/us/City')}${external('Сбор кристаллов','https://exilesbase.com/ru/blog/poe2-atziri-temple-farm-1-0')}${external('Face the Past','https://poe2db.tw/us/Expedition')}</div></div>`
+}
 function templeProfit(){
 let hero=`<section class="panel templeHead">${sprite(7)}<div class="exp"><span class="eyebrow">Оценки игроков за 24 декабря 2026 · цены за 27 декабря</span><h2>Сколько даёт готовый храм</h2><p>Для первого цикла выбирай короткий путь к Атзири. Засеки отдельно время на постройку, набор 60 кристаллов и сами заходы. После серии вычти затраты на таблички и камни. Все суммы ниже даны до расходов.</p></div><div class="actionrow">${go('К маршруту','temple','btn sm','temple')}</div></section>`;
 let trio=`<div class="three templeCards">${[
@@ -1877,7 +1916,7 @@ right=stack(panel(section('Проба без длинной схемы','route')
 ['1. Lira Vaal','Начни с обычных T15 вокруг Vaal Ruins. Оставь Jado с Partial Translations. Для быстрого набора кристаллов ставь Temple Tablet в свободные слоты и проверь, есть ли на карте природный Vaal Beacon. Каждый завершённый маяк даёт кристалл.'],
 ['2. Дорога и ключ','Для ключа проверь уровень храма 75+. После победы над Архитектором поставь Royal Access Chamber, оставив одну пустую клетку до дороги. Подключай ключ в том заходе, когда есть проход и к Атзири.'],
 ['3. Поход к Атзири','В комнате ключа дождись окончания ритуала и реплики. Победи Атзири в обеих формах, подними Atziri’s Medallion и открой Atziri’s Vault у входа до закрытия храма.']
-])+`<div class="row strip">${go('Где оставить разрыв','temple/route/3','btn sm','route')}${btn('Фильтр камней D1 по желанию','copy','D1','btn sm','copy')}${btn('Цены Храма','prices','Temple','link','loot')}</div>`),
+])+`<div class="row strip">${go('Таблички и RegEx','temple/tablets','btn sm','filter')}${go('Где оставить разрыв','temple/route/3','btn sm','route')}${btn('Фильтр камней D1 по желанию','copy','D1','btn sm','copy')}${btn('Цены Храма','prices','Temple','link','loot')}</div>`),
 call('У Secrets of the Ancients временно отключили дополнительную установку за Terraforming Research в 1.0.1 Hotfix 5. Сверяй доступное число установок с консолью.'),
 panel(`<div class="sources">${sources['Храм'].map(([n,u])=>external(n,u)).join('')}</div>`,'flat'));
 return stack(hero,trio,split(left,right,'duo'))
@@ -1885,7 +1924,8 @@ return stack(hero,trio,split(left,right,'duo'))
 
 const helperKey='R2 + Helper',
 helperButton=()=>btn(helperKey+' <span>T15 · 6+</span>','copy',helperKey,'btn wayHelper','copy','aria-label="Скопировать RegEx R2 + Helper для T15 с 6 и более модами" title="Расширенный RegEx для трёх табличек. После отбора проверь карты в Helper."'),
-tabNames={R:'Ritual',B:'Breach',D:'Delirium',A:'Abyss',E:'Expedition'},
+tabNames={R:'Ritual',B:'Breach',D:'Delirium',A:'Abyss',E:'Expedition',T:'Temple'},
+templeQueries={tabTCrystal:'"temple tablet" "additional crystal"',tabT:'"temple tablet"'},
 ritualSearch={"sac":["of Sacrifice","Монстры в Ритуале дают на 18–30% больше Tribute.","\"ritual tablet\" \"monsters sacrificed\""],"cost":["of the Dogma","Reroll дешевле на 20–30%. Для R3 это запасной вариант при нехватке Tribute.","\"ritual tablet\" \"rerolling favours at\""],"uni":["Freedom of Faith","Уникальная Ritual Tablet. Удваивает число Reroll, но награды стоят на 10–15% дороже. Ищи ближе к 10%.","\"ritual tablet\" \"freedom of faith\""],"omen":["of Omens","От 35 до 70% к шансу Omens. Выбери две с высоким значением.","\"ritual tablet\" \"be omens\""],"defer":["of Devotion","Defer стоит на 20–30% меньше Tribute.","\"ritual tablet\" \"deferring favours\""],"again":["of Prayers","Необязательно. Даёт 1–3 дополнительных Reroll. Для базового R3 эта табличка не нужна.","\"ritual tablet\" \"allow rerolling\""],"utext":["Freedom of Faith · по свойству","Запасной поиск по тексту свойства опознанного уникального предмета.","\"ritual tablet\" \"twice as many times\""],"dense":["of Omens + Pack Size","Близкая замена для R3. Поиск находит обе твои редкие таблички и другие с такими свойствами.","\"ritual tablet\" \"be omens\" \"pack size\""]},
 kitLabels={R1:'R1 · Старт',R2pair:'R2 · 2 слота',R2full:'R2 · 3 слота',R3:'R3 · Rite'},
 ritualCopy={...ritualSearch},
@@ -1900,7 +1940,7 @@ ritualKits=Object.fromEntries(['R2pair','R2full','R3'].map(key=>{
  ritualCopy[key]=[kitLabels[key],'','"ritual tablet" "'+names+'"'];
  return [key,slots]
 })),
-allStrings={...reg,[helperKey]:String.raw`"tier 15\)" "!unid|no dam|less mov|siphon|marked for|mum pla|penetr|weakness|extra chaos|hit chan|eat the|grasping|extra abyss" "revives available: 0"`,...Object.fromEntries(entries(ritualCopy).map(([k,x])=>['rit'+k,x[2]])),...Object.fromEntries(entries(tabs).map(([k,x])=>['tab'+k,x])),...Object.fromEntries(keys(modes).map(k=>[k+'16',reg[k+'1'].replace('15','16')]))};
+allStrings={...reg,...templeQueries,[helperKey]:String.raw`"tier 15\)" "!unid|no dam|less mov|siphon|marked for|mum pla|penetr|weakness|extra chaos|hit chan|eat the|grasping|extra abyss" "revives available: 0"`,...Object.fromEntries(entries(ritualCopy).map(([k,x])=>['rit'+k,x[2]])),...Object.fromEntries(entries(tabs).map(([k,x])=>['tab'+k,x])),...Object.fromEntries(keys(modes).map(k=>[k+'16',reg[k+'1'].replace('15','16')]))};
 let rxView='',tabView='',tabOrigin='';
 const wayRanges={
  any:{label:'Любые',brief:'Любые',clause:'',hint:'Для заготовок. Проверяются только тир и опасные свойства.'},
@@ -2004,13 +2044,15 @@ function ritualTabs(view){
 }
 function tabletDialog(k=mode,preset=code){
  tabOrigin=preset;tabView=choose(tabNames,k,mode);
+ const tabsNav=`<div class="mininav">${entries(tabNames).map(([j,t])=>sub(t,j,tabView===j,'tabview')).join('')}</div>`;
+ if(tabView==='T')return showDialog('Таблички · RegEx',tabsNav+templeSearch()+action(go('Наборы на 2, 3 и 4 слота','temple/tablets','btn','temple')));
  let c=tabView===preset.charAt(0)?preset:tabView===mode?code:tabView+'1',a=plans[c.slice(0,2)];
  const kit=tabView==='R'?ritualView(c):'';
  const setup=kit&&kit!=='R1'?btn('Слоты и свойства · '+kit.slice(0,2),'kitdevice',kit,'btn','atlas'):go('Слоты и свойства','atlas/device','btn','atlas');
  let advice=a?`<div class="lightbox"><h3>${c} · ${a.tier} · ${a.mods}</h3>${pairs(a.tabs)}<div class="strip"><p>${e(a.device)}</p></div></div>`:
  call(e(guide[tabView==='A'?'abyss':'expedition'].cards[0][1]),'cool');
  showDialog('Таблички · RegEx',
- `<div class="mininav">${entries(tabNames).map(([j,t])=>sub(t,j,tabView===j,'tabview')).join('')}</div>`+
+ tabsNav+
  (tabView==='R'?ritualTabs(kit):advice+copyRow('tab'+tabView,'Поиск · '+tabNames[tabView]+' Tablet')+
  note('Вставь целиком в поиск вкладки с табличками. Строка ищет хотя бы одно полезное свойство. Проверь эффект и оставшиеся применения. В клиенте поиск ещё не проверен.'))+
  `<div class="strip">${call('Поставь таблички рядом с Waystone в Map Device. Башня для установки табличек не нужна.','good')}</div>`+
@@ -2292,6 +2334,7 @@ function regexDialog(k=code,preserve=false){
 const previous=preserve?$('#wayText',pop):null,wasOpen=previous?.closest('details').open;
 let r=rxView=choose(plans,k,code),a=plans[r],l=r[0],j=Number(r[1]);
 showDialog('RegEx · поиск Waystone',
+ (page==='temple'?`<div class="mininav">${modal('Temple Tablet · поиск кристаллов','tabT','btn primary','temple')}</div>`:'')+
 `<div class="tabs">${entries(modes).map(([z,m])=>sub(m.title,z+j,l===z,'rxview')).join('')}</div><div class="tabs smTop">${levels.map((t,i)=>sub(l+(i+1)+' · '+(l==='R'&&i===2?'Rite · шире':t),l+(i+1),i+1===j,'rxview')).join('')}</div>`+
 (r==='R2'?helperPanel():r==='R3'?call('<b>Первый Rite на T15.</b> Возьми строгий отбор для R2. Расширенный R3 оставь для отдельного теста T15–16.'+action(btn('Копировать R2 · 6+ модов','copy','R2','btn sm','copy','data-rxscope="full"'),btn('Открыть R2','rxview','R2','btn sm','rx'))+'<div class="copyFeedback" aria-live="polite" data-feedback="R2"></div>','cool'):'')+wayRangePanel(r)+
 `<p><b>Английский клиент.</b> Вставь строку целиком в поиск вкладки Waystones. Число модов определяем по Revives Available на камне до бонусов мастера.</p><p>${e(a.rx)}</p>`+
@@ -2299,7 +2342,7 @@ showDialog('RegEx · поиск Waystone',
 (r==='R2'?detail('Если из всей пачки не подошло ничего','<p>Сначала выбери <b>Любые</b> и повтори поиск R2. Если всё ещё пусто, оставь в поиске только <b>tier 15</b>. Если даже знакомая T15 не подсветилась, проверь вкладку и английский язык клиента. Сотри прежний запрос целиком и вставь R2 заново.</p><p>Скопируй одну опознанную T15 в игре через Ctrl+C и вставь в проверку ниже. Если мешают свойства, отложи камень. <b>Chaos Orb</b> заменяет один случайный мод и может оставить опасный на месте. Для этой серии хаосы побереги.</p><p>На белую или ненужную синюю T15 без осквернения дай одну <b>Orb of Alchemy</b>. Она выдаст 4 случайных мода. Проверь R2 повторно. С Jado это удобный старт на двух табличках. Даже сняв третью табличку, на камне с 6 модами не вернёшь возрождение.</p>'):'')+
 detail(r==='R2'?'Что отсекают 9 обычных фильтров':'Что отсекают строки','<p>Во всех девяти исключены неопознанные камни, временная невозможность наносить урон, накопительное замедление, Mana Siphoning Ground, Marked for Death, снижение максимума сопротивлений, пробитие, Elemental Weakness, Extra Chaos, повышенный шанс критов, поедание душ, снижение восстановления жизни и ES, Grasping Vines.</p><p>1 и 2 также блокируют Shocked Ground, ускорение атак и каста, дополнительные снаряды и лишний Abyssal Modifier. Внутри маршрута отбор вложенный. Сначала отложи 1, из остатка выбери 2, затем 3.</p><p>Поиск не видит будущие аффиксы монстров, условия точки, Rite, табличек и Expedition Remnants. После любого изменения проверь повторно. Синтаксис протестирован вне игры, совпадение клиента не гарантировано.</p>')+
 detail(r==='R2'?'Проверить текст камня по строгому R2':'Проверить текст камня здесь',`<p>Скопируй Waystone в игре и вставь английский текст. Проверка учитывает выбранный тир, опасные свойства и число модов. Текст остаётся в этом окне.</p><label><textarea class="smTop" id="wayText" rows="5" maxlength="9000" spellcheck="false" placeholder="Waystone (Tier 15)…" aria-label="Текст Waystone"></textarea></label><div class="smTop" id="wayResult" aria-live="polite"></div>`)+
-action(r!==code?go('Выбрать '+r,'farm/'+r,'btn primary','farm'):modal('Пробная T16','risk','btn','target'),btn('Таблички','chosentabs',r,'btn','filter')))
+action(r!==code?go('Выбрать '+r,'farm/'+r,'btn primary','farm'):modal('Пробная T16','risk','btn','target'),(page==='temple'?modal('Таблички Храма','tabT','btn','filter'):btn('Таблички','chosentabs',r,'btn','filter'))))
 if(previous){
  const input=$('#wayText',pop);input.value=previous.value;
  input.closest('details').open=Boolean(wasOpen);checkWaystone(input.value);
@@ -2358,6 +2401,7 @@ add('atlas/main','Башни и Ancient Modifiers','Бонусы для Ritual �
 add('guide/ritual','Wildwood Wisp · синий круг','Где стоять ради Tribute','go','огонек огоньки фиолетовые ритуал алтари зайти выйти');
 add('tree/Genesis','Genesis · Currency Womb','15 очков под Lavish','go','генезис катализаторы');
 add('temple','Храм Атзири · маршрут','От первых маяков до хранилища','go','temple ацири atziri храм ваал vaal beacon lira кристаллы дорога');
+add('temple/tablets','Таблички Храма · Temple Tablet','Слоты, маяки, кристаллы и RegEx','go','таблички храма таблетки табличка temple tablets храм атзири ваал регекс regex additional crystal vaal beacons кристаллы lira vaal jado partial translations cartography styrn');
 add('temple/tree','Дерево Храма · 36 очков','Порядок очков и условия открытия','go','temple атлас пассивки очки ацири атзири');
 add('temple/route/3','Где оставить разрыв для ключа','Храм · схема дороги к Royal Access Chamber','go','храм архитектор куда поставить ключ');
 add('temple/rooms','Комнаты и медальоны','Храм · поиск по названиям в игре','go','temple карточки карточка');
@@ -2411,6 +2455,7 @@ if(!ok){showDialog('Скопируй строку вручную',`<p>Брауз
 let msg=k==='share'?'Ссылка для друзей скопирована':(scoped?k+' · '+wayRanges[scope].label:k.startsWith('rit')?ritualCopy[k.slice(3)][0]:k.startsWith('tab')?tabNames[k[3]]+' Tablet':k.endsWith('16')?'Пробная T16':k)+' · скопировано';
 let fb=$('[data-feedback="'+k+'"]',pop);
 if(pop.open&&fb){
+ if(has(templeQueries,k))for(const prev of $$('.templeRx [data-feedback]',pop))prev.textContent='';
  if(k.startsWith('rit'))for(const prev of $$('[data-feedback^="rit"]',pop))prev.textContent='';
  fb.textContent=k.startsWith('rit')?'Скопировано':msg
 }else say(msg)
