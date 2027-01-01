@@ -2351,7 +2351,7 @@ function createWallet(){
     const percent=enough?'100':share>0&&share<.0005?'<0,1':fmt(Math.min(99.9,share*100),1);
     const offers=[];
     if(chosen.kind==='custom'){
-      for(const unit of ['D','C']){
+      for(const unit of ['C','D']){
         const amount=a['target'+unit];if(!amount)continue;
         const price=unit==='C'?amount/c:amount;
         const shortage=price+reserve-funds;
